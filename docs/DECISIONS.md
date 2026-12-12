@@ -40,6 +40,11 @@ It was marked "low priority" but browsers still downloaded it on every visit.
 runs are repeatable; time, random numbers and animations are frozen. The one-off
 comparison of the original (in-browser Babel) site used a local copy of React and
 pre-compiled JSX in place of the CDN; see the QA report.
+**Result (2026-12-12):** 61 of 62 screens pixel-identical to the original. The last one
+differs by 14 pixels (at most 5 of 255 colour steps) where the film-grain overlay meets the
+phone menu button; the grain's CSS is unchanged and hiding it removes the difference, so it
+is browser compositing, not the site. Two original runs also differ on 6 of 62 screens
+(product demo timing), which is why the comparison uses two runs of the original.
 
 ## Open — pre-render HTML for search engines
 Today the HTML has an empty `<div id="root">`; content appears after JavaScript runs.

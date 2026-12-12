@@ -4,8 +4,10 @@
 
 ### Changed
 - The site is now built once on Vercel (esbuild) instead of being compiled in every
-  visitor's browser. Code downloaded per visit: ~8.4 MB (~4 MB compressed) → 298 KB (89 KB compressed).
+  visitor's browser. Code downloaded per visit: ~8.4 MB (~4 MB compressed) → 300 KB (90 KB compressed).
 - React 18.3.1 from a CDN (developer build) → React 19.2.8 bundled (production build).
+  Exact versions are locked in `package-lock.json` with integrity hashes.
+- The build keeps translucent `rgba()` colours exactly as written (no 8-digit hex rounding).
 - Code split into modules: `src/content` (all wording), `src/lib`, `src/components`,
   `src/layout` (nav, footer, booking), `src/home` (one file per section), `src/pages`.
 - Fonts linked directly from the page head (was a three-step `@import` chain).
