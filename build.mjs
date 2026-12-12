@@ -35,6 +35,9 @@ async function build() {
     minify: true,
     target: ['es2020', 'chrome90', 'firefox90', 'safari15'],
     jsx: 'automatic',
+    // Keep rgba() colours as written: the 8-digit hex form rounds transparency
+    // (0.06 -> 15/255) and shifts glass edges by a few pixels.
+    supported: { 'hex-rgba': false },
     define: { 'process.env.NODE_ENV': '"production"' },
     legalComments: 'none',
     metafile: true,
