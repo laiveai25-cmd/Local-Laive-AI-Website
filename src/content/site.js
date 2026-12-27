@@ -8,8 +8,8 @@ export const NAV_LINKS = [
 ];
 
 export const CONTACT = {
-  phone: '07064397303',
-  tel: '+2347064397303',        // the same number, as phones dial it from anywhere
+  /** [as shown, as phones dial it from anywhere] */
+  phones: [['07064397303', '+2347064397303'], ['09038770939', '+2349038770939']],
   mail: 'info@laiveai.com',
   addr: 'Unit F2, Akoya Residences by Haimbridge, Off Ahmed Gambo Saleh Crescent, Kado, Abuja',
   instagram: { url: 'https://www.instagram.com/laiveai/', handle: '@laiveai' },

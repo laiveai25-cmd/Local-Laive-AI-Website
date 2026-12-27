@@ -78,11 +78,12 @@
 .hero-wrap { position: relative; width: 100%; box-sizing: border-box; }
 .hero-copy { max-width: 1040px; display: flex; flex-direction: column; gap: 30px; will-change: transform; }
 /* the line under the headline: sized to end where the headline ends, clear of the copper mark */
-.hero-copy .sec-label { font-size: clamp(12px, 0.97vw, 14px); letter-spacing: 0.13em; line-height: 1.6; text-wrap: balance; align-items: flex-start; }
+.hero-copy .sec-label { font-size: clamp(12px, 0.97vw, 14px); letter-spacing: 0.095em; font-weight: 700; line-height: 1.6; text-wrap: balance; align-items: flex-start; }
 .hero-copy .sec-label .hex-dot { margin-top: calc(0.8em - 5px); }
 @media (min-width: 941px) and (max-width: 1040px) { .hero-copy .sec-label, .hero-copy .hero-lead { max-width: 480px; } }
 .hero-lead { max-width: 580px; }
 .hero-lead p { margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; color: var(--text-muted); }
+.hero-lead p + p { margin-top: 0.45em; }
 .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .hero-chips { gap: 10px; }
 .hero-meta {
@@ -117,6 +118,7 @@
   .hero-copy { gap: 20px; }
   .hero-h1 { font-size: clamp(17.6px, 5.84vw, 48px); letter-spacing: -0.015em; line-height: 1.12; }   /* one line per promise */
   .hero-h1 .txt-stroke-gold { -webkit-text-stroke-width: 0.9px; }   /* thinner, so the outline stays clear at this size */
+  .hero-copy .sec-label { letter-spacing: 0.04em; }
   .hero-lead p { font-size: 16px; line-height: 1.6; }
   .hero-row { gap: 10px; }
   .hero-row .laive-btn { padding: 15px clamp(13px, 4.3vw, 22px); font-size: clamp(14px, 3.8vw, 16px); }

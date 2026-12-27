@@ -12,7 +12,7 @@ export function Clients() {
         <SectionHead label="Some of Our Clients">Teams that already moved first</SectionHead>
       </div>
       <FadeIn delay={0.14} className="cl-strip">
-        <div className="cl-marquee" onMouseEnter={() => hold(true)} onMouseLeave={() => hold(false)} onTouchEnd={() => hold(false)}>
+        <div className="cl-marquee" onPointerEnter={() => hold(true)} onPointerLeave={() => hold(false)}>
           <div className="cl-track" ref={track}>
             {[0, 1].map((half) => CLIENTS.map(([slug, name]) => (
               <div className="cl-chip" key={half + slug} aria-hidden={half === 1 || undefined}>

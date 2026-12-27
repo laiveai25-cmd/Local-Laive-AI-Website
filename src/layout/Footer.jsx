@@ -1,6 +1,7 @@
 /* Site footer: brand, Instagram, navigation, contact and the large hover wordmark. */
 import { Icon } from '../components/Icon.jsx';
 import { Logo } from '../components/Logo.jsx';
+import { PhoneNumbers } from '../components/PhoneNumbers.jsx';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
 import { CONTACT, NAV_LINKS, PROMISE, TAGLINE, TAGLINE_NOTE } from '../content/site.js';
 
@@ -28,7 +29,7 @@ export function Footer() {
           <div className="foot-col">
             <h3>CONTACT</h3>
             <a href={`mailto:${CONTACT.mail}`} className="navlink">{CONTACT.mail}</a>
-            <span><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></span>
+            <PhoneNumbers />
             <span className="foot-addr">{CONTACT.addr}</span>
           </div>
         </div>

@@ -1,6 +1,5 @@
 /* What clients say (home/Testimonials.jsx). */
 
-.tst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .tst-card {
   margin: 0; height: 100%; box-sizing: border-box;
   padding: clamp(26px, 2.6vw, 38px);

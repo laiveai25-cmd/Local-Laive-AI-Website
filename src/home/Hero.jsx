@@ -70,13 +70,11 @@ export function Hero({ introDone, onBook }) {
             <span className="ht-line"><span className="ht-w" style={{ '--d': '0.27s' }}>Fewer errors.</span></span>
           </h1>
           <div className="hero-fadein" style={{ '--d': '0.48s' }}>
-            <SectionLabel><span>We are an <span className="nobreak">AI-Native</span> IT Advisory &amp; Implementation Firm</span></SectionLabel>
+            <SectionLabel><span>An <span className="nobreak">AI-Native</span> IT Advisory &amp; Implementation Software Firm</span></SectionLabel>
           </div>
           <div className="hero-fadein hero-lead" style={{ '--d': '0.6s' }}>
-            <p>
-              We design and deploy bespoke AI agents, Applications and Automations that plug into your real operations.
-              Growth as a Service — nothing less.
-            </p>
+            <p>We design and deploy bespoke Applications, Automations &amp; AI agents, that plug into your real operations.</p>
+            <p>Growth as a Service — nothing less.</p>
           </div>
           <div className="hero-fadein hero-row" style={{ '--d': '0.72s' }}>
             <Magnetic>

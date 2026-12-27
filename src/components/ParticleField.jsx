@@ -8,15 +8,19 @@
 import { useEffect, useRef } from 'react';
 import { clamp01, useMeasure, useScrollFrame } from '../lib/scroll.js';
 import { MOTION, SETTINGS, onPhone, prefersReducedMotion } from '../lib/settings.js';
-import { useTheme } from '../lib/theme.js';
+import { getTheme, useTheme } from '../lib/theme.js';
 
-const REST = SETTINGS.field;
+/* How the field behaves below the hero, in each theme. */
+const REST = { dark: SETTINGS.field, light: { ...SETTINGS.field, ...SETTINGS.field.light } };
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (x) => x * x * (3 - 2 * x);
 
 /* On dark the strokes add light; on paper they are ink, so the golds are deeper. */
 const DARK = ['247,214,74', '232,179,23', '232,179,23', '217,148,74', '176,106,46'];
 const PAPER = ['206,156,18', '184,134,11', '174,131,15', '176,106,46', '134,101,14'];
+/* Below the hero on paper: deeper inks, slightly wider strokes and longer trails. */
+const PAPER_REST = { colours: ['186,132,6', '168,118,4', '150,104,4', '178,96,30', '132,92,4'], width: 1.3, trail: 0.948 };
+const TRAIL = 0.925;          // how much of a trail is left after each 60th of a second
 
 export function ParticleField() {
   const ref = useRef(null), services = useRef(null);
@@ -31,24 +35,25 @@ export function ParticleField() {
     calm.current = ease(clamp01(y / (vh * 0.85)));
     const { top, h } = svc.current;
     const inside = ease(clamp01((y + vh * 0.6 - top) / (vh * 0.5)) * clamp01((top + h - y - vh * 0.4) / (vh * 0.5)));
-    const opacity = mix(1, mix(REST.strength, REST.strengthInServices, inside), calm.current);
+    const rest = REST[getTheme()], opacity = mix(1, mix(rest.strength, rest.strengthInServices, inside), calm.current);
     if (Math.abs(opacity - shown.current) > 0.002) { shown.current = opacity; ref.current.style.opacity = opacity.toFixed(3); }
   });
 
   useEffect(() => {
     const cv = ref.current, ctx = cv.getContext('2d');
     const lite = onPhone();     // phones: fewer strokes on a smaller canvas, drawn every other frame
-    const gentle = prefersReducedMotion();
+    const gentle = prefersReducedMotion(), rest = REST[light ? 'light' : 'dark'];
     const mo = gentle ? Math.min(MOTION, 0.55) : MOTION;
-    const pace = gentle ? 1 : REST.speed;      // already slow, so no slower below the hero
+    const pace = gentle ? 1 : rest.speed;      // already slow, so no slower below the hero
     const colours = light ? PAPER : DARK;
     let W = 0, H = 0, raf = 0, t = 0, parts = [];
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
     const rand = (a, b) => a + Math.random() * (b - a);
+    const pick = (list) => list[(Math.random() * list.length) | 0];
     const spawn = () => ({
       x: rand(0, W), y: rand(0, H),
       sp: rand(0.35, 1.6), a: rand(0.14, 0.6), w: rand(0.6, 1.6), life: rand(160, 560),
-      c: colours[(Math.random() * colours.length) | 0],
+      c: pick(colours), deep: light ? pick(PAPER_REST.colours) : '',
     });
     const resize = () => {
       if (cv.offsetWidth === W && cv.offsetHeight === H) return;
@@ -67,13 +72,14 @@ export function ParticleField() {
 
     /** Move and draw. frames: how many 60ths of a second have passed; c: 0 hero, 1 below it. */
     function step(frames, c) {
-      const k = frames * mix(1, pace, c), push = 2.8 * mix(1, REST.pointer, c);
-      const count = Math.round(parts.length * mix(1, REST.amount, c));
+      const k = frames * mix(1, pace, c), push = 2.8 * mix(1, rest.pointer, c);
+      const count = Math.round(parts.length * mix(1, rest.amount, c));
+      const width = light ? mix(1, PAPER_REST.width, c) : 1, trail = light ? mix(TRAIL, PAPER_REST.trail, c) : TRAIL;
       t += k * 16.7;
       mouse.x += (mouse.tx - mouse.x) * 0.12;
       mouse.y += (mouse.ty - mouse.y) * 0.12;
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = `rgba(0,0,0,${(1 - 0.925 ** k).toFixed(4)})`;
+      ctx.fillStyle = `rgba(0,0,0,${(1 - trail ** k).toFixed(4)})`;
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
       for (let i = 0; i < count; i++) {
@@ -89,8 +95,8 @@ export function ParticleField() {
         if (p.life < 0 || p.x < -24 || p.x > W + 24 || p.y < -24 || p.y > H + 24) { Object.assign(p, spawn()); continue; }
         const edge = Math.min(1, (H - y) / (H * 0.22));     // fades out toward the bottom of the screen
         if (edge <= 0) continue;
-        ctx.strokeStyle = `rgba(${p.c},${(p.a * edge).toFixed(3)})`;
-        ctx.lineWidth = p.w;
+        ctx.strokeStyle = `rgba(${(c > 0.5 && p.deep) || p.c},${(p.a * edge).toFixed(3)})`;
+        ctx.lineWidth = p.w * width;
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(p.x, p.y); ctx.stroke();
       }
     }

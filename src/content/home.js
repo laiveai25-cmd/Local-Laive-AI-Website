@@ -42,7 +42,7 @@ export const SERVICES = [
 ];
 
 export const AI_SERVICE = {
-  key: 'ai', name: 'AI and automation', title: 'One AI service, working across all three.',
+  key: 'ai', name: 'Automate with AI', title: 'One AI service, working across all three.',
   lead: 'It answers enquiries, sorts support requests and moves documents between your systems. When something needs judgement, it goes to a person with the full history attached.',
   services: [
     ['message-circle', 'Answers', 'quotes and enquiries, day or night'],
@@ -104,15 +104,16 @@ export const PARTNERS = [
 ];
 
 export const QUOTE = {
-  text: "It's 2026. AI adoption is no longer optional. The question isn't if AI will reshape your market — it's who moves first.",
+  text: "It's 2027. AI adoption is no longer optional. The question isn't if AI will reshape your market — it's who moves first.",
   highlightLastWords: 3, /* "who moves first." */
   cite: '“AI IS UNDERHYPED.” — ERIC SCHMIDT, FORMER CEO, GOOGLE',
 };
 
+/** In the owner's order. `site` adds a link to the client's website. */
 export const TESTIMONIALS = [
   {
-    q: 'Invoicing used to be something I had to sit down and do manually — every client, every month. Laive AI automated the whole thing. Now it just runs. I get my time back, the numbers are always right, and I look more professional to my clients without spending a fortune.',
-    name: 'Engr. Abbas J', role: 'Founder — Alxal Nigeria Limited', ini: 'AJ',
+    q: 'The application looks absolutely amazing! It’s clean, intuitive, and exceptionally well put together. The attention to detail and overall user experience are impressive, and the final result is even better than we had imagined.',
+    name: 'Capt. Aminu M', role: 'Founder — Grain-Graze', ini: 'AM', site: 'graingraze.org',
   },
   {
     q: 'We used to lose real time on processing leads via WhatsApp. Laive AI put a system in place that handles most of it for us — quotes go out faster, and my team can focus on the customer instead of driving conversations.',
@@ -121,5 +122,9 @@ export const TESTIMONIALS = [
   {
     q: 'Parents look at your website before they trust you with their child. Our old one didn’t do justice to what we do on the pitch. Laive AI rebuilt it properly — enquiries have gone up, we’re taken more seriously, and I didn’t have to break the bank to get there.',
     name: 'Coach Ahmad G', role: 'Founder & Head Coach — Yoshi Football Academy', ini: 'AG', site: 'yoshifa.com',
+  },
+  {
+    q: 'Invoicing used to be something I had to sit down and do manually — every client, every month. Laive AI automated the whole thing. Now it just runs. I get my time back, the numbers are always right, and I look more professional to my clients without spending a fortune.',
+    name: 'Engr. Abbas J', role: 'Founder — Alxal Nigeria Limited', ini: 'AJ',
   },
 ];

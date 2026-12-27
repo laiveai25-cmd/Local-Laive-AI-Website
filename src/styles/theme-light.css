@@ -96,7 +96,7 @@
 
 /* ---- Services stage ---- */
 [data-theme="light"] {
-  --ai-ok: #2A7449; --ai-out: #FBEBB4; --ls-screen: #F7F3EA; --ls-base: #D9D0BD; --ls-headc: #E2D9C5; --ls-badc: rgba(178,54,34,0.16); --ls-slip: #FFFFFF; --svc-name: #4E4838; --beam-edge: #9A6F0A; --svc-top: #FFFFFF; --svc-wl: #EFE8D8; --svc-wr: #E2D9C5;
+  --ai-ok: #2A7449; --ai-out: #FBEBB4; --ls-screen: #F7F3EA; --ls-base: #D9D0BD; --ls-headc: #E2D9C5; --ls-badc: rgba(178,54,34,0.16); --ls-slip: #FFFFFF; --svc-name: #4E4838; --svc-thread-0: #D9A21A; --svc-thread-1: #F0BE35; --svc-bloom: 0.75; --svc-top: #FFFFFF; --svc-wl: #EFE8D8; --svc-wr: #E2D9C5;
   --ls-card: #FFFFFF; --ls-edge: rgba(26,23,16,0.24); --ls-in: #F1EBDD; --ls-out: #DDF0DF;
 }
 [data-theme="light"] .ls-card { filter: drop-shadow(0 12px 14px rgba(74,56,12,0.16)); }

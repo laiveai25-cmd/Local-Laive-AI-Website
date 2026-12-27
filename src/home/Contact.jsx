@@ -2,15 +2,14 @@
 import { Button } from '../components/Button.jsx';
 import { FadeIn, Magnetic } from '../components/effects.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { PhoneNumbers } from '../components/PhoneNumbers.jsx';
 import { SectionLabel } from '../components/SectionHead.jsx';
 import { CONTACT } from '../content/site.js';
 
-/** [icon, text, link] */
-const ROWS = [
-  ['phone', CONTACT.phone, `tel:${CONTACT.tel}`],
-  ['mail', CONTACT.mail, `mailto:${CONTACT.mail}`],
-  ['map-pin', CONTACT.addr],
-];
+const Row = ({ icon, href, children }) => {
+  const Tag = href ? 'a' : 'div';
+  return <Tag className="contact-row" href={href}><span className="contact-ic"><Icon name={icon} size={16} /></span>{children}</Tag>;
+};
 
 export function Contact({ onBook }) {
   return (
@@ -41,10 +40,9 @@ export function Contact({ onBook }) {
         </div>
         <FadeIn delay={0.15} className="gl gl-gold">
           <div className="contact-card">
-            {ROWS.map(([icon, text, href]) => {
-              const Row = href ? 'a' : 'div';
-              return <Row key={text} className="contact-row" href={href}><span className="contact-ic"><Icon name={icon} size={16} /></span><span>{text}</span></Row>;
-            })}
+            <Row icon="phone"><PhoneNumbers /></Row>
+            <Row icon="mail" href={`mailto:${CONTACT.mail}`}><span>{CONTACT.mail}</span></Row>
+            <Row icon="map-pin"><span>{CONTACT.addr}</span></Row>
             <div className="contact-note"><i className="hex-dot live" aria-hidden="true"></i>RESPONSE WITHIN ONE BUSINESS DAY</div>
           </div>
         </FadeIn>

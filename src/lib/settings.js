@@ -8,6 +8,7 @@ export const SETTINGS = {
   particles: 5,     // gold particles behind the hero: density, 1–10
   field: {          // the same particles below the hero, as a share of the hero's
     strength: 0.375, strengthInServices: 0.1875, amount: 0.5, speed: 0.6, pointer: 0.4,
+    light: { strength: 0.8, strengthInServices: 0.45, amount: 0.8, speed: 0.85 },   // on paper they need more to be seen
   },
   cursor: true,     // custom gold cursor on desktop
   grain: true,      // film-grain overlay

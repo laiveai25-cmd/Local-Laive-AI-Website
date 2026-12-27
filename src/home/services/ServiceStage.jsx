@@ -4,24 +4,21 @@
    thread, a month-end spreadsheet, the same record typed three times, a paper approval).
    As you scroll, the block opens into three plates (Sell more / Run leaner / Stay in
    control), each piece of loose work drops into the plate that takes it over, and that
-   plate lights up. At the end the plates close up and one gold line, the AI service,
-   drops through all three, and the loose work comes back out of the layers solved.
+   plate lights up. At the end the plates close up, a light (the AI service) lands in the top
+   one and glows through all three, and the loose work comes back out of the layers solved.
+   The platforms themselves are drawn in PlateParts.jsx.
 
    `stage.current.draw(u)` places everything for a moment u on the timeline (stage-map.js).
    It sets attributes directly, so React does not re-render while you scroll. */
 import { memo, useEffect, useImperativeHandle, useRef } from 'react';
-import { ICON_PATHS } from '../../components/icon-paths.js';
 import { SERVICES } from '../../content/home.js';
 import { clamp01 } from '../../lib/scroll.js';
 import { AI_ART } from './AiScenes.jsx';
 import { LOOSE_ART } from './LooseScenes.jsx';
-import { AI_CARDS, CLOSED, CX, JOBS, LINKED, LOOSE, OPEN, RX, RY, SPOTS, T, WALL } from './stage-map.js';
+import { Core, IconBlock, LightIn, PlateDefs, Spill, THREAD_TOP } from './PlateParts.jsx';
+import { LEAN, NAME_AT, PLATE } from './plate-shape.js';
+import { AI_CARDS, CLOSED, CX, JOBS, LINKED, LOOSE, OPEN, RY, SPOTS, T, WALL } from './stage-map.js';
 
-const top = `M0 ${-RY} L${RX} ${-RY / 2} V${RY / 2} L0 ${RY} L${-RX} ${RY / 2} V${-RY / 2} Z`;
-const wallL = `M${-RX} ${RY / 2} L0 ${RY} V${RY + WALL} L${-RX} ${RY / 2 + WALL} Z`;
-const wallR = `M${RX} ${RY / 2} L0 ${RY} V${RY + WALL} L${RX} ${RY / 2 + WALL} Z`;
-const LEAN = (Math.atan((RY / 2) / RX) * 180) / Math.PI;
-const HEX = 'M0 -25 L22 -14 V14 L0 25 L-22 14 V-14 Z';
 const STARTS = [T.sell, T.run, T.control];
 
 const ease = (x) => x * x * (3 - 2 * x);
@@ -60,7 +57,7 @@ function drawPlates(parts, u, ys, open, link) {
     if (i < 2) fade(parts.flow[i], seg(u, STARTS[i + 1] + 22, STARTS[i + 1] + 42));
     SPOTS.forEach(([x, y], k) => {
       const el = parts.token[i * 3 + k], pop = seg(u, start + 20 + k * 7, start + 40 + k * 7);
-      place(el, x, y - 8 - 20 * pop, 0.4 + 0.6 * pop);
+      place(el, x, y - 28 - 34 * (1 - pop), 0.6 + 0.4 * pop);     // the block drops in from above and stays put
       fade(el, pop * (1 - 0.35 * resting));
     });
   });
@@ -89,25 +86,31 @@ function drawAi(parts, u, ys, roomy) {
     fade(el, seg(out, 0, 0.35));
     el.style.setProperty('--dim', dim.toFixed(2));
     el.classList.toggle('run', u > start - 2);                // each scene plays from its beginning
-    set(wire, 'd', `M${CX + c.side * 96} ${ys[c.plate].toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
+    set(wire, 'd', `M${CX + c.side * 136} ${ys[c.plate].toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
     fade(wire, seg(out, 0.5, 1) * (1 - 0.6 * dim));
   });
 }
 
-/* One line down through the stack: a piece above each plate, hidden behind the plate over it. */
-function drawBeam(parts, u, ys) {
-  const run = seg(u, T.ai + 6, T.ai + 48);
-  parts.beam.forEach((el, i) => {
-    const to = i > 0 ? ys[i - 1] + RY : 4;
-    set(el, 'y', to.toFixed(1));
-    set(el, 'height', Math.max(0, (ys[i] - to) * clamp01(run * 3 - i)).toFixed(1));
+/* The light comes down into the port; then each platform's core wakes in turn and lights the
+   ground below it. Parts that are dark are not drawn at all. */
+function drawLight(parts, u) {
+  const show = (el, o) => { set(el, 'display', o > 0.001 ? 'inline' : 'none'); fade(el, o); };
+  const down = seg(u, T.ai + 2, T.ai + 22);
+  show(parts.port[0], seg(u, T.ai - 6, T.ai + 8));
+  show(parts.col[0], clamp01(down * 3));
+  fade(parts.eye[0], seg(down, 0.75, 1));
+  set(parts.col[0], 'transform', `translate(0 ${(THREAD_TOP * (1 - down)).toFixed(1)}) scale(1 ${down.toFixed(3)})`);
+  parts.core.forEach((el, i) => {
+    const start = T.ai + 18 + i * 11;
+    show(el, seg(u, start, start + 16));
+    show(parts.spill[i], seg(u, start + 6, start + 20) * (i < 2 ? 0.95 : 0.5) * +parts.lit[i].drawn.opacity);
   });
 }
 
 /** still: false = follows the scroll; true = the opened block at rest; "ai" = the AI chapter at rest. */
 export const ServiceStage = memo(function ServiceStage({ ref, still = false }) {
   const svg = useRef(null), last = useRef(-1), roomy = useRef(false);
-  const parts = useRef({ plate: [], lit: [], glow: [], ring: [], flow: [], name: [], litName: [], token: [], beam: [], loose: {}, card: {}, wire: {} });
+  const parts = useRef({ plate: [], lit: [], glow: [], ring: [], flow: [], name: [], litName: [], token: [], port: [], col: [], eye: [], core: [], spill: [], loose: {}, card: {}, wire: {} });
   const keep = (kind, key) => (el) => { parts.current[kind][key] = el; };
 
   const draw = (u) => {
@@ -118,7 +121,7 @@ export const ServiceStage = memo(function ServiceStage({ ref, still = false }) {
     drawPlates(parts.current, u, ys, open, link);
     if (!still) drawLoose(parts.current, u, ys, open);
     if (still !== true) drawAi(parts.current, u, ys, roomy.current);
-    drawBeam(parts.current, u, ys);
+    drawLight(parts.current, u);
   };
 
   useImperativeHandle(ref, () => ({ draw }));
@@ -138,53 +141,38 @@ export const ServiceStage = memo(function ServiceStage({ ref, still = false }) {
   return (
     <svg ref={svg} className="svc-svg" viewBox="0 0 600 620" role="img"
       aria-label="A phone full of WhatsApp messages, a month-end spreadsheet, the same customer typed three times and an approval form stuck on a desk drop into three connected layers: sell more, run leaner, stay in control. AI then runs through all three: the quote is sent, the customer is filed once, month-end fills itself and the approval goes through.">
-      <defs>
-        <linearGradient id="svcTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F7D64A" /><stop offset="0.55" stopColor="#E8B317" /><stop offset="1" stopColor="#C8940F" /></linearGradient>
-        <linearGradient id="svcL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#9A6F0A" /><stop offset="1" stopColor="#B8860B" /></linearGradient>
-        <linearGradient id="svcR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8A6108" /><stop offset="1" stopColor="#6B4A06" /></linearGradient>
-        <linearGradient id="svcBeam" x1="0" y1="0" x2="1" y2="0"><stop className="svc-b0" offset="0" stopOpacity="0" /><stop className="svc-b0" offset="0.34" /><stop className="svc-b1" offset="0.5" /><stop className="svc-b0" offset="0.66" /><stop className="svc-b0" offset="1" stopOpacity="0" /></linearGradient>
-        <linearGradient id="svcSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-        <clipPath id="svcTopClip"><path d={top} /></clipPath>
-        <radialGradient id="svcGlow"><stop offset="0" stopColor="#E8B317" stopOpacity="0.5" /><stop offset="1" stopColor="#E8B317" stopOpacity="0" /></radialGradient>
-      </defs>
+      <PlateDefs />
       {[2, 1, 0].map((i) => (
         <g key={i}>
           <g ref={keep('plate', i)}>
             <ellipse ref={keep('glow', i)} cx="0" cy="34" rx="290" ry="120" fill="url(#svcGlow)" />
             <g className="svc-bob" style={{ animationDelay: `${-i * 0.5}s` }}>
-            <path ref={keep('ring', i)} className="svc-ring" d={top} opacity="0" />
-            <path className="svc-wl" d={wallL} />
-            <path className="svc-wr" d={wallR} />
-            <path className="svc-top" d={top} />
-            <g ref={keep('lit', i)}>
-              <path d={wallL} fill="url(#svcL)" />
-              <path d={wallR} fill="url(#svcR)" />
-              <path d={top} fill="url(#svcTop)" />
-              <path className="svc-edge" d={`M${-RX} ${RY / 2} L0 ${RY} L${RX} ${RY / 2}`} />
-              <g clipPath="url(#svcTopClip)"><rect className="svc-sheen" x="-50" y={-RY} width="100" height={RY * 2} fill="url(#svcSheen)" style={{ animationDelay: `${i * 0.9}s` }} /></g>
-            </g>
-            <g transform={`translate(${-RX + 16} ${RY / 2 + 28}) skewY(${LEAN})`}>
-              <text ref={keep('name', i)} className="svc-wt">{SERVICES[i].name}</text>
-              <text ref={keep('litName', i)} className="svc-wt svc-wt-on">{SERVICES[i].name}</text>
-            </g>
-            {SERVICES[i].services.map(([icon, name], n) => (
-                <g key={name} ref={keep('token', i * 3 + n)}>
-                  <g className="svc-tokbob" style={{ animationDelay: `${-(i * 3 + n) * 0.45}s` }}>
-                  <path className="svc-tok" d={HEX} />
-                  <svg className="svc-tok-ic" x="-11" y="-11" width="22" height="22" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                    dangerouslySetInnerHTML={{ __html: ICON_PATHS[icon] }} />
-                  </g>
-                </g>
-            ))}
-            {i < 2 && (
-              /* work passing down to the next layer */
-              <g ref={keep('flow', i)} className="svc-flow" opacity="0">
-                {[-96, -32, 40, 104].map((x, k) => <circle key={x} className="svc-drop" cx={x} cy="0" r="3.4" style={{ '--y0': `${RY + WALL - Math.abs(x) * 0.26}px`, animationDelay: `${-k * 0.55}s` }} />)}
+              <Spill i={i} keep={keep} />
+              <path ref={keep('ring', i)} className="svc-ring" d={PLATE.top} opacity="0" />
+              <path className="svc-wall" d={PLATE.body} fill="url(#svcBase)" />
+              <path className="svc-top" d={PLATE.top} />
+              <g ref={keep('lit', i)}>
+                <path d={PLATE.body} fill="url(#svcWall)" />
+                <path d={PLATE.top} fill="url(#svcTop)" />
+                <path className="svc-edge svc-edge-soft" d={PLATE.edge} stroke="url(#svcRim)" />
+                <path className="svc-edge" d={PLATE.edge} stroke="url(#svcRim)" />
+                <g clipPath="url(#svcTopClip)"><rect className="svc-sheen" x="-50" y={-RY} width="100" height={RY * 2} fill="url(#svcSheen)" style={{ animationDelay: `${i * 0.9}s` }} /></g>
+                <Core i={i} keep={keep} />
               </g>
-            )}
+              <g transform={`translate(${NAME_AT.join(' ')}) skewY(${LEAN})`}>
+                <text ref={keep('name', i)} className="svc-wt">{SERVICES[i].name}</text>
+                <text ref={keep('litName', i)} className="svc-wt svc-wt-on">{SERVICES[i].name}</text>
+              </g>
+              {i === 0 && <LightIn keep={keep} />}
+              {SERVICES[i].services.map(([icon, name], n) => <g key={name} ref={keep('token', i * 3 + n)}><IconBlock icon={icon} /></g>)}
+              {i < 2 && (
+                /* work passing down to the next layer */
+                <g ref={keep('flow', i)} className="svc-flow" opacity="0">
+                  {[-96, -32, 40, 104].map((x, k) => <circle key={x} className="svc-drop" cx={x} cy="0" r="3.4" style={{ '--y0': `${RY + WALL - Math.abs(x) * 0.26}px`, animationDelay: `${-k * 0.55}s` }} />)}
+                </g>
+              )}
             </g>
           </g>
-          <rect ref={keep('beam', i)} className="svc-beam" x={CX - 13} width="26" y="0" height="0" fill="url(#svcBeam)" />
         </g>
       ))}
       {still !== true && AI_CARDS.map(({ key }) => <path key={key} ref={keep('wire', key)} className="ai-wire" opacity="0" />)}

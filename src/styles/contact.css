@@ -26,7 +26,7 @@
 .contact-copy { display: flex; flex-direction: column; gap: 26px; }
 .contact-copy .sec-lead { font-size: 16.5px; max-width: 520px; }
 .contact-act { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
-.contact-card { padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px; }
+.contact-card { container-type: inline-size; padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px; }
 .contact-row { display: flex; align-items: center; gap: 15px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
 .contact-ic {
   width: 40px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; clip-path: var(--hex-clip);
@@ -34,13 +34,20 @@
 }
 .contact-note {
   display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 18px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-muted);
+  font-family: var(--font-mono); letter-spacing: 0.1em; white-space: nowrap; color: var(--text-muted);
+  font-size: 9.5px; font-size: min(10.5px, calc((100cqw - 21px) / 22.9));   /* one line at any width: sized from the card (older browsers use the first value) */
 }
+/* the phone numbers, also in the footer: always on one line */
+.tels a { white-space: nowrap; }
+.tels a:hover { color: var(--accent-text); }
+.tel-sep { opacity: 0.5; white-space: pre-wrap; }
+.contact-row .tels { font-size: 12.5px; font-size: max(12.5px, min(14.5px, calc((100cqw - 55px) / 15.6))); }
+.contact-row .tels a { padding: 12px 0; }
 
 @media (max-width: 940px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .contact-copy { gap: 20px; }
   .contact-act { gap: 20px; }
   .contact-card { padding: 22px; gap: 14px; }
-  .contact-note { font-size: 12px; letter-spacing: 0.06em; }
+  .contact-note { letter-spacing: 0.04em; font-size: 9.5px; font-size: min(12px, calc((100cqw - 21px) / 21)); }
 }

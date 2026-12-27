@@ -4,7 +4,7 @@
 
 :root {
   /* the plates */
-  --svc-name: #CFC6B2; --beam-edge: rgba(247,214,74,0.6); --svc-top: #24211D; --svc-wl: #1A1816; --svc-wr: #131110;
+  --svc-name: #CFC6B2; --svc-thread-0: #FFF3C4; --svc-thread-1: #FFF3C4; --svc-bloom: 0.5; --svc-top: #24211D; --svc-wl: #1A1816; --svc-wr: #131110;
   /* cards, screens and forms */
   --ls-screen: #141210; --ls-base: #3A3631; --ls-headc: rgba(255,255,255,0.2); --ls-badc: rgba(229,83,61,0.28); --ls-slip: #F3EEE4; --ls-card: #2A2723; --ls-edge: rgba(255,255,255,0.2); --ls-in: rgba(255,255,255,0.1); --ls-out: #22402F;
   /* the AI chapter */

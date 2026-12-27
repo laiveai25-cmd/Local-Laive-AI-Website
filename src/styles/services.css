@@ -44,26 +44,34 @@
 
 /* the block */
 .svc-top { fill: var(--svc-top); stroke: rgba(var(--tint),0.16); }
-.svc-wl { fill: var(--svc-wl); stroke: rgba(var(--tint),0.1); }
-.svc-wr { fill: var(--svc-wr); stroke: rgba(var(--tint),0.1); }
-.svc-edge { fill: none; stroke: rgba(255,247,214,0.75); stroke-width: 1.5; }
+.svc-wall { stroke: rgba(var(--tint),0.1); }
+.svc-w0 { stop-color: var(--svc-wl); } .svc-w1 { stop-color: var(--svc-wr); }
+.svc-edge { fill: none; stroke-width: 1.5; }
+.svc-edge-soft { stroke-width: 5; opacity: 0.35; }
 .svc-wt { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--svc-name); }
 .svc-wt-on { fill: #FFF6D8; }
-.svc-tok { fill: #17130A; stroke: #FFF0B8; stroke-width: 1.5; }
-.svc-tok-ic { stroke: #F7D64A; }
-.svc-b0 { stop-color: var(--beam-edge); } .svc-b1 { stop-color: #FFF6D6; }
+/* the icon blocks */
+.svc-key-shade { fill: #3D2900; }
+.svc-key { stroke-width: 1.2; }
+.svc-key-ic { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* the light core */
+.svc-f0 { stop-color: var(--svc-thread-0); } .svc-f1 { stop-color: var(--svc-thread-1); }
+.svc-bloom { opacity: var(--svc-bloom); }
+.svc-edge-hot { stroke-width: 3; }
 
-/* always moving: layers breathe, lit faces catch the light, icons bob, work drips to the next layer */
+/* always moving: layers breathe, lit faces catch the light, work drips to the next layer, and in the AI chapter a pulse runs down through all three */
 .svc-bob { animation: svc-bob calc(5s / max(var(--mo), 0.001)) ease-in-out infinite; }
-.svc-tokbob { animation: svc-bob calc(3.4s / max(var(--mo), 0.001)) ease-in-out infinite; }
 @keyframes svc-bob { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(2.5px); } }
 .svc-ring { fill: none; stroke: #F7D64A; stroke-width: 2.5; }
 .svc-sheen { animation: svc-sheen calc(4.8s / max(var(--mo), 0.001)) ease-in-out infinite; }
 @keyframes svc-sheen { 0%, 45% { transform: translateX(-260px) skewX(-24deg); } 85%, 100% { transform: translateX(260px) skewX(-24deg); } }
 .svc-drop { fill: #F7D64A; animation: svc-drop calc(2.2s / max(var(--mo), 0.001)) ease-in infinite; }
 @keyframes svc-drop { 0% { transform: translateY(var(--y0)); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(calc(var(--y0) + 62px)); opacity: 0; } }
-.svc-beam { animation: svc-beam calc(1.6s / max(var(--mo), 0.001)) ease-in-out infinite; }
-@keyframes svc-beam { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+.svc-pulse, .svc-drip { opacity: 0; }
+.svc-pulse { animation: svc-pulse calc(5.4s / max(var(--mo), 0.001)) ease-out infinite; }
+@keyframes svc-pulse { 0% { opacity: 0; } 8% { opacity: 1; } 34%, 100% { opacity: 0; } }
+.svc-drip { animation: svc-drip calc(5.4s / max(var(--mo), 0.001)) ease-in infinite; }
+@keyframes svc-drip { 0% { transform: translateY(-134px); opacity: 0; } 4% { opacity: 1; } 14% { transform: translateY(-48px); opacity: 1; } 17%, 100% { transform: translateY(-42px); opacity: 0; } }
 
 /* its three rows: the one whose scene is playing lights up */
 .svc-jobs li > span { transition: opacity 0.35s var(--ease-out); }
