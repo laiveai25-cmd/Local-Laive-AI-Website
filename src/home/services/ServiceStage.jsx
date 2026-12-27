@@ -108,7 +108,7 @@ function drawLight(parts, u) {
 }
 
 /** still: false = follows the scroll; true = the opened block at rest; "ai" = the AI chapter at rest. */
-export const ServiceStage = memo(function ServiceStage({ ref, still = false }) {
+export default memo(function ServiceStage({ ref, still = false }) {
   const svg = useRef(null), last = useRef(-1), roomy = useRef(false);
   const parts = useRef({ plate: [], lit: [], glow: [], ring: [], flow: [], name: [], litName: [], token: [], port: [], col: [], eye: [], core: [], spill: [], loose: {}, card: {}, wire: {} });
   const keep = (kind, key) => (el) => { parts.current[kind][key] = el; };

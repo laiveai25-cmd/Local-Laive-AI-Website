@@ -1,7 +1,7 @@
 /* "Some of our clients": logos that slide by and stop while the pointer is on them. */
 import { FadeIn } from '../components/effects.jsx';
 import { SectionHead } from '../components/SectionHead.jsx';
-import { CLIENTS, clientLogo } from '../content/home.js';
+import { CLIENTS, CLIENTS_HEAD, clientLogo } from '../content/home.js';
 import { useMarquee } from '../lib/marquee.js';
 
 export function Clients() {
@@ -9,7 +9,7 @@ export function Clients() {
   return (
     <section id="clients" data-hud="Clients" className="sec">
       <div className="fs-wrap">
-        <SectionHead label="Some of Our Clients">Teams that already moved first</SectionHead>
+        <SectionHead {...CLIENTS_HEAD} />
       </div>
       <FadeIn delay={0.14} className="cl-strip">
         <div className="cl-marquee" onPointerEnter={() => hold(true)} onPointerLeave={() => hold(false)}>

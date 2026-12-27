@@ -93,22 +93,16 @@ function CalInline() {
 }
 
 export function BookingModal({ open, onClose }) {
-  const box = useRef(null);
-  useOverlay(open, onClose);
-  useEffect(() => {
-    if (!open) return;
-    const t = setTimeout(() => box.current?.querySelector('.icon-btn').focus(), 60);
-    return () => clearTimeout(t);
-  }, [open]);
+  const box = useOverlay(open, onClose);
   if (!open) return null;
   return (
-    <div className="modal-veil" ref={box} role="dialog" aria-modal="true" aria-label="Book a demo" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="modal-veil" ref={box} role="dialog" aria-modal="true" aria-label={BOOKING.label} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="gl gl-gold modal-card">
         <div className="modal-top">
           <Logo height={34} />
           <div>
-            <SectionLabel>Book a demo</SectionLabel>
-            <h3>See your operation, AI-powered.</h3>
+            <SectionLabel>{BOOKING.label}</SectionLabel>
+            <h2>{BOOKING.title}</h2>
           </div>
           <IconButton icon="x" label="Close" onClick={onClose} />
         </div>

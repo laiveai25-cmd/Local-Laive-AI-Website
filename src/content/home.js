@@ -1,10 +1,23 @@
-/* Home page copy. Components render these lists in order. */
+/* Home page copy, section by section. Components show it as written here.
+   In titles, *words between stars* are shown in gold. `label` is the small gold line above a title. */
+import { YEAR } from './site.js';
 
-export const HERO_CHIPS = [['50–60%', 'ROI'], ['24/7', 'OPERATION'], ['0', 'NEW HIRES']];
+export const HERO = {
+  promises: ['More revenue.', 'Less time.', 'Fewer errors.'],
+  who: 'An AI-Native IT Advisory & Implementation Software Firm',
+  lead: [
+    'We design and deploy bespoke Applications, Automations & AI agents, that plug into your real operations.',
+    'Growth as a Service — nothing less.',
+  ],
+  more: 'See what we do',
+  chips: [['50–60%', 'ROI'], ['24/7', 'OPERATION'], ['0', 'NEW HIRES']],
+  place: '9.07°N  7.40°E — ABUJA · NG',
+};
 
 /* ---- Services: the pinned scroll section. DRAFT wording, waiting for the owner's pick
    from the copy options document. `services` are [icon, name, one line].
    `tag` is the small gold line above a title, shown as typed; without one it is the name in capitals. ---- */
+export const SERVICES_LABEL = 'What we do';
 export const SERVICES_INTRO = {
   tag: 'WE FIX',
   title: 'The stale way of working.',
@@ -52,6 +65,7 @@ export const AI_SERVICE = {
   cta: 'See it on your operation',
 };
 
+export const WHY = { label: 'Why Choose Laive AI', title: 'The right AI to help you *dominate your industry*' };
 export const REASONS = [
   { icon: 'target', i: '01', title: 'Outcome-driven, not tool-driven', text: 'We start with your business goals, then design the right AI workflows to achieve them. Growth as a Service — nothing less.' },
   { icon: 'user-minus', i: '02', title: 'Zero hiring burden', text: 'New capability without new headcount. Your AI workforce scales up and down with demand.' },
@@ -59,6 +73,7 @@ export const REASONS = [
   { icon: 'sliders-horizontal', i: '04', title: 'Tailored to you', text: 'Not one-size-fits-all. Every agent and workflow is built around your real operations.' },
 ];
 
+export const NUMBERS = { label: 'The Numbers', figure: 60, caption: 'UP TO 50–60% RETURN ON INVESTMENT, REALIZED BY CLIENTS' };
 export const STATS = [
   ['24/7', 'Always-on operation', 'Agents that never sleep, never churn, never call in sick.'],
   ['0', 'New hires required', 'New capability with zero recruiting burden.'],
@@ -67,6 +82,10 @@ export const STATS = [
 
 export const FRAMEWORKS = ['EU AI Act', 'IEEE 7000 Series', 'NIST AI RMF', 'ISO/IEC 42001'];
 
+export const PROCESS = {
+  label: 'How We Work', title: 'A clear, proven process',
+  lead: 'From first audit to continuous optimization — we carry the risk of implementation so you keep the upside.',
+};
 export const STEPS = [
   { icon: 'search', title: 'Discover', text: 'Stakeholder interviews, workflow & data audits, roadmap design. We find where you lose money, time, and accuracy.' },
   { icon: 'pen-tool', title: 'Design & Build', text: 'Architecture, agent logic & UI development, data pipelines and deep integration with your stack.' },
@@ -77,6 +96,7 @@ export const STEPS = [
 export const clientLogo = (slug) => `/assets/clients/${slug}.webp`;
 export const partnerLogo = (slug) => `/assets/partners/${slug}.webp`;
 
+export const CLIENTS_HEAD = { label: 'Some of Our Clients', title: 'Teams that already moved first' };
 /** [logo file name in /public/assets/clients, company name] */
 export const CLIENTS = [
   ['grain-graze', 'Grain-Graze Agricultural & Consultancy'], ['alxal', 'ALXAL'], ['ocean', 'Ocean'],
@@ -84,6 +104,10 @@ export const CLIENTS = [
   ['yoshi', 'Yoshi Football Academy'], ['house10', 'House 10 Apartments'], ['smn', 'SMN Motorsport'],
 ];
 
+export const PARTNERS_HEAD = {
+  label: 'Our Partners', title: 'We don’t build *alone*',
+  lead: 'Platform, engineering, and security alliances — so every deployment lands with the right muscle behind it.',
+};
 /** slug = logo file in /public/assets/partners; inv = white logo, inverted to show on white. */
 export const PARTNERS = [
   {
@@ -104,11 +128,13 @@ export const PARTNERS = [
 ];
 
 export const QUOTE = {
-  text: "It's 2027. AI adoption is no longer optional. The question isn't if AI will reshape your market — it's who moves first.",
+  tag: 'The thesis',
+  text: `It's ${YEAR}. AI adoption is no longer optional. The question isn't if AI will reshape your market — it's who moves first.`,
   highlightLastWords: 3, /* "who moves first." */
   cite: '“AI IS UNDERHYPED.” — ERIC SCHMIDT, FORMER CEO, GOOGLE',
 };
 
+export const TESTIMONIALS_HEAD = { label: 'What Clients Say', title: 'Results, *in their words*' };
 /** In the owner's order. `site` adds a link to the client's website. */
 export const TESTIMONIALS = [
   {
@@ -128,3 +154,11 @@ export const TESTIMONIALS = [
     name: 'Engr. Abbas J', role: 'Founder — Alxal Nigeria Limited', ini: 'AJ',
   },
 ];
+
+export const CONTACT_COPY = {
+  label: 'Contact Us For A Quick Demo',
+  title: ['Move', 'first.'],
+  lead: 'Tell us where your operation loses money, time, or accuracy — we’ll show you exactly what AI can recover, in a 30-minute demo.',
+  email: 'Email us',
+  note: 'RESPONSE WITHIN ONE BUSINESS DAY',
+};

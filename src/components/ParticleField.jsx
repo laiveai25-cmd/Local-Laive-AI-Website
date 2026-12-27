@@ -6,6 +6,7 @@
    fade by erasing a little of the canvas each time. Visitors who ask for less motion get the
    same slow drift behind every section. */
 import { useEffect, useRef } from 'react';
+import { useSettled } from '../lib/hooks.js';
 import { clamp01, useMeasure, useScrollFrame } from '../lib/scroll.js';
 import { MOTION, SETTINGS, onPhone, prefersReducedMotion } from '../lib/settings.js';
 import { getTheme, useTheme } from '../lib/theme.js';
@@ -25,7 +26,7 @@ const TRAIL = 0.925;          // how much of a trail is left after each 60th of 
 export function ParticleField() {
   const ref = useRef(null), services = useRef(null);
   const calm = useRef(0);       // 0 behind the hero, 1 below it
-  const light = useTheme() === 'light';
+  const light = useTheme() === 'light', settled = useSettled();
 
   useEffect(() => { services.current = document.getElementById('services'); }, []);
   const svc = useMeasure(services);
@@ -40,7 +41,9 @@ export function ParticleField() {
   });
 
   useEffect(() => {
+    if (!settled) return;       // the headline first, the gold after it
     const cv = ref.current, ctx = cv.getContext('2d');
+    cv.classList.add('field-on');
     const lite = onPhone();     // phones: fewer strokes on a smaller canvas, drawn every other frame
     const gentle = prefersReducedMotion(), rest = REST[light ? 'light' : 'dark'];
     const mo = gentle ? Math.min(MOTION, 0.55) : MOTION;
@@ -127,6 +130,6 @@ export function ParticleField() {
       document.documentElement.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', resize);
     };
-  }, [light]);
+  }, [light, settled]);
   return <canvas ref={ref} className="field" aria-hidden="true"></canvas>;
 }

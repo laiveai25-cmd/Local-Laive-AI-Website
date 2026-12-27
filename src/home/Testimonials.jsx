@@ -2,7 +2,7 @@
 import { Icon } from '../components/Icon.jsx';
 import { ScrollRow } from '../components/ScrollRow.jsx';
 import { SectionHead } from '../components/SectionHead.jsx';
-import { TESTIMONIALS } from '../content/home.js';
+import { TESTIMONIALS, TESTIMONIALS_HEAD } from '../content/home.js';
 
 function Card({ t }) {
   return (
@@ -29,9 +29,7 @@ export function Testimonials() {
   return (
     <section id="testimonials" data-hud="Testimonials" className="sec">
       <div className="fs-wrap">
-        <SectionHead centred label="What Clients Say">
-          Results, <span className="text-gradient-gold">in their words</span>
-        </SectionHead>
+        <SectionHead centred {...TESTIMONIALS_HEAD} />
         <ScrollRow items={TESTIMONIALS} itemKey={(t) => t.name} label="Client testimonials">{(t) => <Card t={t} />}</ScrollRow>
       </div>
     </section>

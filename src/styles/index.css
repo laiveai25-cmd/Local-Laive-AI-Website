@@ -1,7 +1,8 @@
-/* All site styles, in cascade order. The build bundles these into one file.
+/* All site styles, in cascade order. The build bundles these into one file, shared by every page.
    One file per part of the page; each holds its own phone rules, at the end.
-   Breakpoints: 940px (phones and tablets: bottom bar, one column), 620px (phones).
-   Fonts (Michroma, Sora, Space Mono) are linked from each page's <head>. */
+   Breakpoint: 940px (phones and tablets: bottom bar, one column).
+   The first screen does not wait for this file: see first-screen.css. */
+@import './fonts.css';
 @import './tokens/colors.css';
 @import './tokens/typography.css';
 @import './tokens/spacing.css';
@@ -38,3 +39,5 @@
 /* last, so they win */
 @import './motion-off.css';
 @import './theme-light.css';
+
+:root { --below: visible; }   /* first-screen.css hides what this file had not styled yet */

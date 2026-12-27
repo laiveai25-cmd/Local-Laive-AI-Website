@@ -1,42 +1,5 @@
-/* Intro counter and hero (home/Hero.jsx). */
-
-.pre {
-  position: fixed; inset: 0; z-index: 300; background: var(--page);
-  display: grid; place-items: center; overflow: hidden;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.pre::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px;
-  background: var(--grad-gold); opacity: 0; box-shadow: 0 0 30px rgba(232,179,23,0.9);
-  transition: opacity 0.2s;
-}
-.pre-out { transform: translateY(-100.5%); }
-.pre-out::after { opacity: 1; }
-.pre-hex {
-  width: 118px; height: 130px; clip-path: var(--hex-clip);
-  background: linear-gradient(180deg, rgba(232,179,23,0.55), rgba(232,179,23,0.07));
-  display: grid; place-items: center;
-  animation: pre-pulse calc(1.7s / max(var(--mo), 0.001)) var(--ease-inout) infinite;
-}
-.pre-hex-in { width: 114px; height: 126px; clip-path: var(--hex-clip); background: var(--page); display: grid; place-items: center; }
-.pre-hex img { width: 62px; display: block; }
-@keyframes pre-pulse {
-  0%, 100% { filter: drop-shadow(0 0 8px rgba(232,179,23,0.25)); }
-  50% { filter: drop-shadow(0 0 30px rgba(232,179,23,0.6)); }
-}
-.pre-count {
-  position: absolute; left: clamp(20px, 4vw, 60px); bottom: clamp(10px, 3vw, 36px);
-  font-family: var(--font-display); font-size: clamp(80px, 13vw, 180px); line-height: 0.9;
-  color: transparent; -webkit-text-stroke: 1px rgba(232,179,23,0.5); user-select: none;
-}
-.pre-meta {
-  position: absolute; right: clamp(20px, 4vw, 60px); bottom: clamp(26px, 4vw, 52px);
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.24em;
-  color: var(--text-subtle); text-align: right; line-height: 2;
-}
-@media (max-width: 940px) {   /* above the number, which needs the whole width */
-  .pre-meta { left: clamp(20px, 4vw, 60px); bottom: calc(clamp(80px, 13vw, 180px) + 34px); text-align: left; font-size: 12px; letter-spacing: 0.12em; text-wrap: balance; }
-}
+/* The hero (home/Hero.jsx). Its words and buttons show from the first paint; what comes in after
+   them (.hero-late, the mark) does so in CSS and rests visible, so nothing here needs a script. */
 
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box;   /* svh: steady while a phone's address bar slides away */
@@ -49,26 +12,16 @@
   text-transform: uppercase; color: var(--text-strong);
 }
 .ht-line { display: block; overflow: hidden; padding: 0.06em 0; margin: -0.03em 0; }
-.ht-w { display: inline-block; transform: translateY(118%) rotate(3deg); will-change: transform; }
-.hero-on .ht-w {
-  animation: ht-rise calc(1.05s / max(var(--mo), 0.001)) cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  animation-delay: var(--d, 0s);
-}
-@keyframes ht-rise { to { transform: translateY(0) rotate(0deg); } }
+.ht-w { display: inline-block; }
 .txt-stroke-gold { color: transparent; -webkit-text-stroke: 1.5px var(--stroke-gold); }
 
-.hero-fadein { opacity: 0; }
-.hero-on .hero-fadein {
-  animation: fs-up calc(0.9s / max(var(--mo), 0.001)) var(--ease-out) forwards;
-  animation-delay: var(--d, 0s);
-}
+.hero-late { animation: fs-up calc(0.9s / max(var(--mo), 0.001)) var(--ease-out) var(--d, 0s) backwards; }
 
 .hero-mark-pos { position: absolute; right: 3.5%; top: 24%; width: min(42vw, 620px); pointer-events: none; z-index: 0; will-change: transform; }
-.hero-mark-enter { opacity: 0; will-change: transform, opacity; }
-.hero-on .hero-mark-enter {
-  animation: mark-in calc(1.5s / max(var(--mo), 0.001)) var(--ease-out) 0.35s forwards;
-}
-@keyframes mark-in { from { opacity: 0; transform: translate3d(0, 46px, 0) scale(0.9); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+/* waits out of sight until its picture has arrived (.shown-mark, set in shell/document.html), then comes in */
+:where(.js:not(.shown-mark)) .hero-mark-enter { opacity: 0; }
+.shown-mark .hero-mark-enter { animation: mark-in calc(1.5s / max(var(--mo), 0.001)) var(--ease-out) backwards; }
+@keyframes mark-in { from { opacity: 0; transform: translate3d(0, 46px, 0) scale(0.9); } }
 .hero-mark-enter img {
   width: 100%; display: block;
   filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5));
@@ -91,7 +44,7 @@
   font-size: 10.5px; letter-spacing: 0.2em; color: var(--text-subtle);
 }
 .hero-meta-l { left: clamp(22px, 4.5vw, 64px); } .hero-meta-r { right: clamp(22px, 4.5vw, 64px); }
-.hero-scrollhint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.3em; color: var(--text-subtle); }
+.hero-scrollhint { position: absolute; bottom: 22px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.3em; color: var(--text-subtle); }
 .hero-scrollhint .line { width: 1px; height: 42px; background: rgba(232,179,23,0.4); overflow: hidden; position: relative; }
 .hero-scrollhint .line::after {
   content: ''; position: absolute; left: 0; top: -100%; width: 100%; height: 100%;

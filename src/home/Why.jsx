@@ -2,7 +2,7 @@
 import { FadeIn } from '../components/effects.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { SectionHead } from '../components/SectionHead.jsx';
-import { REASONS } from '../content/home.js';
+import { REASONS, WHY } from '../content/home.js';
 import { MOTION } from '../lib/settings.js';
 
 const MAX_TILT = 9; // degrees
@@ -25,9 +25,7 @@ export function Why() {
   return (
     <section id="why" data-hud="Why Laive AI" className="sec">
       <div className="fs-wrap">
-        <SectionHead centred label="Why Choose Laive AI">
-          The right AI to help you <span className="text-gradient-gold">dominate your industry</span>
-        </SectionHead>
+        <SectionHead centred {...WHY} />
         <div className="why-grid">
           {REASONS.map((r, i) => (
             <FadeIn key={r.i} delay={i * 0.07} className="fill">

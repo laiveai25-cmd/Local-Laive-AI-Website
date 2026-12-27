@@ -2,19 +2,19 @@
 import { FadeIn } from '../components/effects.jsx';
 import { SectionLabel } from '../components/SectionHead.jsx';
 import { Ticker } from '../components/Ticker.jsx';
-import { FRAMEWORKS, STATS } from '../content/home.js';
+import { FRAMEWORKS, NUMBERS, STATS } from '../content/home.js';
 import { useCountUp, useInView } from '../lib/hooks.js';
 
 export function Numbers() {
   const [ref, inView] = useInView(0.4);
-  const roi = useCountUp(60, inView, 1700);
+  const roi = useCountUp(NUMBERS.figure, inView, 1700);
   return (
     <section id="numbers" ref={ref} data-hud="Numbers" className="sec">
       <div className="fs-wrap stats-grid">
         <FadeIn className="stat-big">
-          <SectionLabel>The Numbers</SectionLabel>
+          <SectionLabel>{NUMBERS.label}</SectionLabel>
           <span className="stat-mega text-3d-copper">{roi}%</span>
-          <span className="stat-cap">UP TO 50–60% RETURN ON INVESTMENT, REALIZED BY CLIENTS</span>
+          <span className="stat-cap">{NUMBERS.caption}</span>
         </FadeIn>
         <div>
           {STATS.map(([value, title, text], i) => (

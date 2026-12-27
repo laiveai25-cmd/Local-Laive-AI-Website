@@ -15,15 +15,21 @@ export const CONTACT = {
   instagram: { url: 'https://www.instagram.com/laiveai/', handle: '@laiveai' },
 };
 
+/** The year the site speaks from: the footer line, the quote and the copyright. Change it here once
+    a year (the copyright moves on by itself if this is forgotten). */
+export const YEAR = 2027;
+
 /** The brand line and its companion: footer, hero, page descriptions. */
 export const TAGLINE = 'Growth as a Service';
-export const TAGLINE_NOTE = 'It\'s 2027: Digital Transformation is no longer optional';
+export const TAGLINE_NOTE = `It's ${YEAR}: Digital Transformation is no longer optional`;
 
-/** Who it is for, in one line: footer and opening screen. */
+/** Who it is for, in one line: footer. */
 export const PROMISE = 'Built for Leaders: Powered by AI, Driven by Data';
 
-/** Cal.com booking (event type "discovery-session"). */
+/** Cal.com booking (event type "discovery-session"). label: every booking button. */
 export const BOOKING = {
+  label: 'Book a demo',
+  title: 'See your operation, AI-powered.',
   namespace: 'discovery-session',
   calLink: 'laive-ai-nzzql8/discovery-session',
   url: 'https://cal.com/laive-ai-nzzql8/discovery-session',

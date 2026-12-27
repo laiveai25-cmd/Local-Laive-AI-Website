@@ -8,8 +8,8 @@ Run it on two builds and compare the folders with diff.py (compare.sh does both)
 
 Determinism: a frozen, manually advanced clock (timers, rAF, performance.now), a
 seeded Math.random, CSS animations frozen before each shot, and every external
-host stubbed (fonts, analytics, Cal.com). Fonts therefore render as system
-fallbacks; that is expected and identical on both sides.
+host stubbed (analytics, Cal.com). The brand fonts are the site's own files, so the
+screens show the real lettering and real line breaks.
 
 Usage: python3 capture.py <site-dir> <out-dir>
   SIZES=laptop   only that size (phone, laptop; default both)
@@ -67,12 +67,12 @@ def serve(root):
 
 def stub_external(route):
     url = route.request.url
+    if url.endswith('.js') and ('vercel-insights' in url or '/_vercel/' in url):      # Vercel adds this file when it hosts the site
+        return route.fulfill(status=200, content_type='application/javascript', body='')
     if url.startswith('http://127.0.0.1'):
         return route.continue_()
-    if 'fonts.googleapis.com' in url:
+    if 'fonts.googleapis.com' in url:       # versions before 27 Dec 2026
         return route.fulfill(status=200, content_type='text/css', body='/* fonts stubbed */')
-    if url.endswith('.js') and ('vercel-insights' in url or '/_vercel/' in url):
-        return route.fulfill(status=200, content_type='application/javascript', body='')
     return route.abort()
 
 
@@ -169,7 +169,7 @@ def run(site, out):
                         page.keyboard.press('Escape')
                         settle(page, 800)
                     page.locator('header button:has-text("Book a demo"), header .laive-btn').first.click() if vname == 'laptop' \
-                        else page.click('.hero button:has-text("Book a demo")')
+                        else page.locator('.hero .laive-btn').first.click()
                     settle(page, 4500)          # Cal.com is blocked here -> loader, then fallback after 7 s
                     shot(page, out / f'{tag}-91-booking.png')
                 errors[tag] = errs

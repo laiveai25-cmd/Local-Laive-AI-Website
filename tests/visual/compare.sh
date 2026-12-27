@@ -18,8 +18,6 @@ ln -s "$ROOT/node_modules" "$TMP/ref/node_modules"
 echo "Building working copy …"
 (cd "$ROOT" && node build.mjs "$TMP/site-now" >/dev/null)
 
-echo "Smoke test of the working copy …"
-python3 "$ROOT/tests/visual/smoke.py" "$TMP/site-now"
 echo "Capturing (about 4 minutes per build) …"
 python3 "$ROOT/tests/visual/capture.py" "$TMP/site-ref" "$OUT/before"
 python3 "$ROOT/tests/visual/capture.py" "$TMP/site-now" "$OUT/after"

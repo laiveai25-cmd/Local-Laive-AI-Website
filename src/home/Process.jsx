@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import { Icon } from '../components/Icon.jsx';
 import { SectionHead } from '../components/SectionHead.jsx';
-import { STEPS } from '../content/home.js';
+import { PROCESS, STEPS } from '../content/home.js';
 import { clamp01, useMeasure, useScrollFrame } from '../lib/scroll.js';
 
 export function Process() {
@@ -31,9 +31,7 @@ export function Process() {
     <section id="process" data-hud="Process" className="sec">
       <div className="fs-wrap proc-grid">
         <div className="proc-left">
-          <SectionHead label="How We Work" lead="From first audit to continuous optimization — we carry the risk of implementation so you keep the upside.">
-            A clear, proven process
-          </SectionHead>
+          <SectionHead {...PROCESS} />
         </div>
         <div className="proc-steps" ref={wrapRef}>
           <div className="proc-beam" aria-hidden="true"><div className="proc-fill" ref={fillRef}></div></div>

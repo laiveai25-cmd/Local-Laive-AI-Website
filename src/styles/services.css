@@ -153,6 +153,7 @@
 .svc-still-list .svc-block { justify-content: flex-start; }
 .svc-still-list .svc-title { font-size: 25px; }
 .svc-still .svc-svg { position: static; height: auto; }
+.svc-still .svc-stage { aspect-ratio: 600 / 620; max-height: 660px; }   /* holds the place until the drawing arrives */
 @media (max-width: 700px) { .svc-still-top { grid-template-columns: 1fr; } }
 @media (max-width: 940px) { .svc-still .laive-btn { min-height: 44px; } }
 

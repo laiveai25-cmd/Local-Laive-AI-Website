@@ -1,0 +1,21 @@
+/* What the first screen needs, written straight into each page's HTML by build.mjs so that the headline
+   and buttons can show without waiting for another file. The full stylesheet (index.css) follows and
+   repeats all of this, so the order of rules there is the one that counts. Keep this list short. */
+@import './fonts.css';
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/effects.css';
+@import './tokens/utilities.css';
+@import './base.css';
+@import './button.css';
+@import './theme-switch.css';
+@import './sections.css';
+@import './effects.css';
+@import './nav.css';
+@import './hero.css';
+@import './motion-off.css';
+@import './theme-light.css';
+
+/* the rest of the page stays out of sight until the full stylesheet is in */
+main > :not(.hero), .foot { visibility: var(--below, hidden); }

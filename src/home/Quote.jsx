@@ -27,11 +27,11 @@ export function Quote() {
   });
 
   return (
-    <section className="quote-wrap" ref={wrapRef} data-hud="The thesis">
+    <section className="quote-wrap" ref={wrapRef} data-hud={QUOTE.tag}>
       <div className="quote-sticky">
         <div className="halo" aria-hidden="true"></div>
         <div className="fs-wrap quote-in">
-          <span className="quote-tag">The thesis</span>
+          <span className="quote-tag">{QUOTE.tag}</span>
           <p className="qw">
             {WORDS.map((w, i) => (
               <span key={i} ref={(el) => { wordRefs.current[i] = el; }}

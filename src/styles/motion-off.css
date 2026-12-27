@@ -4,18 +4,16 @@
   animation: none !important;
   transition-duration: 0.001ms !important;
 }
-[data-motion="off"] .ht-w, [data-motion="off"] .hero-fadein, [data-motion="off"] .hero-mark-enter,
-[data-motion="off"] .menu-link { opacity: 1 !important; transform: none !important; }
+[data-motion="off"] .hero-mark-enter, [data-motion="off"] .menu-link { opacity: 1 !important; transform: none !important; }
 [data-motion="off"] .fv { opacity: 1; transform: none; filter: none; }
 [data-motion="off"] .qw .w { color: var(--text-strong); }
 [data-motion="off"] .proc-step { opacity: 1; transform: none; }
 [data-motion="off"] .proc-fill { transform: scaleY(1); }
 @media (prefers-reduced-motion: reduce) {
-  .pre { display: none; }
   .fv { opacity: 1; transform: none; filter: none; }
-  .ht-w, .hero-fadein, .hero-mark-enter, .menu-link { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero-late, .shown-mark .hero-mark-enter, .field-on { animation-name: fade-in; }   /* they appear without moving */
+  .menu-link { opacity: 1 !important; transform: none !important; animation: none !important; }
   .qw .w { color: var(--text-strong); }
   .proc-step { opacity: 1; transform: none; }
   .proc-fill { transform: scaleY(1); }
-  .tick-track { animation: none; }
 }

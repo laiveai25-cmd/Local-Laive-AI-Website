@@ -3,16 +3,24 @@
    the same stage: its three rows light up as their scenes play on the layers (AiScenes.jsx).
    Visitors who ask for less motion, and very short screens, get a still picture and plain
    blocks, with a button to play the animation. */
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button.jsx';
 import { Icon } from '../../components/Icon.jsx';
 import { SectionLabel } from '../../components/SectionHead.jsx';
-import { AI_SERVICE, SERVICES, SERVICES_INTRO } from '../../content/home.js';
-import { useMedia } from '../../lib/hooks.js';
+import { AI_SERVICE, SERVICES, SERVICES_INTRO, SERVICES_LABEL } from '../../content/home.js';
+import { BookButton } from '../../layout/BookLink.jsx';
+import { useMedia, useSettled } from '../../lib/hooks.js';
 import { clamp01, useMeasure, useScrollFrame } from '../../lib/scroll.js';
 import { MOTION, choosePlay, playChosen } from '../../lib/settings.js';
-import { ServiceStage } from './ServiceStage.jsx';
 import { JOBS, T } from './stage-map.js';
+
+/* The picture is the heaviest thing on the page and sits below the first screen, so its code is a
+   file of its own, fetched and drawn once the page has settled. */
+const Drawing = lazy(() => import('./ServiceStage.jsx').catch(() => ({ default: () => null })));   // no connection: the words still work
+function Stage(props) {
+  const settled = useSettled();
+  return <div className="svc-stage">{settled && <Suspense><Drawing {...props} /></Suspense>}</div>;
+}
 
 const CHAPTERS = [...SERVICES, AI_SERVICE];
 const STARTS = [T.sell, T.run, T.control, T.ai];
@@ -33,23 +41,25 @@ function ServiceList({ items, job = -1 }) {
   );
 }
 
-/** The words of one chapter. Each part of it rises in turn when the chapter comes on (services.css). */
-function Copy({ c, onBook, extra, job }) {
+/** The words of one chapter. Each part of it rises in turn when the chapter comes on (services.css).
+    The introduction is the section's heading; the chapters sit under it. */
+function Copy({ c, extra, job }) {
+  const Title = c === SERVICES_INTRO ? 'h2' : 'h3';
   return (
     <>
       <span className="svc-tag">{c.tag || c.name.toUpperCase()}</span>
-      <h3 className="svc-title" aria-label={c.title}>
+      <Title className="svc-title" aria-label={c.title}>
         {words(c.title).map((w, i) => <span key={i} className="svc-w" aria-hidden="true" style={{ '--i': i }}>{w}{' '}</span>)}
-      </h3>
+      </Title>
       <p className="svc-lead" style={{ '--i': words(c.title).length }}>{c.lead}</p>
       {c.services && <ServiceList items={c.services} job={job} />}
-      {c.cta && <div className="svc-cta"><Button variant="glass" onClick={onBook} iconRight={<Icon name="arrow-right" size={15} />}>{c.cta}</Button></div>}
+      {c.cta && <div className="svc-cta"><BookButton variant="glass" iconRight={<Icon name="arrow-right" size={15} />}>{c.cta}</BookButton></div>}
       {extra}
     </>
   );
 }
 
-function Pinned({ onBook, onStop }) {
+function Pinned({ onStop }) {
   const wrap = useRef(null), stage = useRef(null), bars = useRef([]);
   const m = useMeasure(wrap);
   const [ch, setCh] = useState(0);          // 0 = intro, 1–3 = results, 4 = the AI service
@@ -81,7 +91,7 @@ function Pinned({ onBook, onStop }) {
     <div ref={wrap} className="svc-pin" style={{ '--len': T.end }}>
       <div className="svc-sticky">
         <div className="fs-wrap svc-top-row">
-          <SectionLabel>What we do</SectionLabel>
+          <SectionLabel>{SERVICES_LABEL}</SectionLabel>
           <div className="svc-chapters">
             {CHAPTERS.map((c, i) => (
               <button key={c.key} type="button" className={'svc-ch' + (ch === i + 1 ? ' on' : '')} aria-current={ch === i + 1 ? 'step' : undefined} onClick={() => jump(i)}>
@@ -95,13 +105,13 @@ function Pinned({ onBook, onStop }) {
           <div className="svc-copy">
             {[SERVICES_INTRO, ...CHAPTERS].map((c, i) => (
               <div key={c.key || 'intro'} className={'svc-block' + (c.services ? ' svc-has-list' : '') + (c === AI_SERVICE ? ' svc-ai' : '') + (i === ch ? ' on' : i < ch ? ' past' : '')} inert={i !== ch}>
-                <Copy c={c} onBook={onBook} job={c === AI_SERVICE ? job : undefined}
+                <Copy c={c} job={c === AI_SERVICE ? job : undefined}
                   extra={i === 0 && onStop && <button type="button" className="svc-stop" onClick={onStop}><Icon name="pause" size={14} />Stop the animation</button>} />
               </div>
             ))}
           </div>
           <div className="svc-right">
-            <div className="svc-stage"><ServiceStage ref={stage} /></div>
+            <Stage ref={stage} />
           </div>
         </div>
       </div>
@@ -109,28 +119,28 @@ function Pinned({ onBook, onStop }) {
   );
 }
 
-function Still({ onBook, onPlay }) {
+function Still({ onPlay }) {
   return (
     <div className="svc-still">
       <div className="fs-wrap">
-        <SectionLabel>What we do</SectionLabel>
+        <SectionLabel>{SERVICES_LABEL}</SectionLabel>
         <div className="svc-still-top">
           <div className="svc-block on"><Copy c={SERVICES_INTRO} extra={onPlay && <div className="svc-motion"><Button onClick={onPlay}><Icon name="play" size={15} />Play the animation</Button></div>} /></div>
-          <div className="svc-stage"><ServiceStage still /></div>
+          <Stage still />
         </div>
         <div className="svc-still-list">
           {SERVICES.map((c) => <div key={c.key} className="svc-block on"><Copy c={c} /></div>)}
         </div>
         <div className="svc-still-top">
-          <div className="svc-block on"><Copy c={AI_SERVICE} onBook={onBook} /></div>
-          <div className="svc-stage"><ServiceStage still="ai" /></div>
+          <div className="svc-block on"><Copy c={AI_SERVICE} /></div>
+          <Stage still="ai" />
         </div>
       </div>
     </div>
   );
 }
 
-export function Services({ onBook }) {
+export function Services() {
   const short = useMedia('(max-height: 430px)');
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const [play, setPlay] = useState(playChosen);
@@ -147,8 +157,8 @@ export function Services({ onBook }) {
       {/* links to the old Products section still land here */}
       <span id="products" aria-hidden="true"></span>
       {still || !MOTION
-        ? <Still onBook={onBook} onPlay={MOTION && reduced && !short ? () => choose(true) : null} />
-        : <Pinned onBook={onBook} onStop={reduced ? () => choose(false) : null} />}
+        ? <Still onPlay={MOTION && reduced && !short ? () => choose(true) : null} />
+        : <Pinned onStop={reduced ? () => choose(false) : null} />}
     </section>
   );
 }

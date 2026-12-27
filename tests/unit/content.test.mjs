@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { ICON_PATHS } from '../../src/components/icon-paths.js';
-import { AI_SERVICE, CLIENTS, PARTNERS, REASONS, SERVICES, STEPS, TESTIMONIALS, clientLogo, partnerLogo } from '../../src/content/home.js';
-import { BRAND_ASSETS, CONTACT, NAV_LINKS } from '../../src/content/site.js';
+import { AI_SERVICE, CLIENTS, PARTNERS, QUOTE, REASONS, SERVICES, STEPS, TESTIMONIALS, clientLogo, partnerLogo } from '../../src/content/home.js';
+import { BRAND_ASSETS, CONTACT, NAV_LINKS, TAGLINE_NOTE, YEAR } from '../../src/content/site.js';
 
 const read = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.jsx')).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
-const jsx = read('src/home') + read('src/layout') + read('src/components');
+const jsx = read('src/home') + read('src/layout') + read('src/components') + read('src/pages');
 const pub = (url) => `public${url}`;
 /** Every brand image, the smaller copies for phones included. */
 const brandImages = Object.values(BRAND_ASSETS).flatMap((a) => [a.src, ...(a.srcSet || '').split(',').filter(Boolean).map((s) => s.trim().split(' ')[0])]);
@@ -66,10 +66,27 @@ test('list items have unique keys (React renders lists by key)', () => {
   unique(TESTIMONIALS.map((t) => t.name), 'testimonial name');
 });
 
+test('the site speaks from one year, set in one place', () => {
+  assert.ok(QUOTE.text.includes(`It's ${YEAR}.`) && TAGLINE_NOTE.includes(`It's ${YEAR}:`));
+  for (const f of ['src/content/home.js', 'src/content/site.js']) {
+    const typed = readFileSync(f, 'utf8').match(/(?<!YEAR = )\b20[2-9]\d\b/);
+    assert.equal(typed, null, `${f}: use YEAR instead of typing ${typed}`);
+  }
+});
+
+test('wording lives in src/content, not in the sections', () => {
+  for (const f of readdirSync('src/home').filter((n) => n.endsWith('.jsx'))) {
+    const words = readFileSync(`src/home/${f}`, 'utf8').replace(/\/\*[^]*?\*\/|\/\/.*$/gm, '').match(/>\s*[A-Z][\w’'&;,.-]*(?: [\w’'&;,.-]+){2,}/);
+    assert.equal(words, null, `src/home/${f} holds copy: ${words?.[0]}`);
+  }
+});
+
 test('contact details are filled in', () => {
   assert.match(CONTACT.mail, /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
-  assert.match(CONTACT.phone, /^\+?[\d ]{7,}$/);
-  assert.equal(CONTACT.tel, '+234' + CONTACT.phone.replace(/\D/g, '').replace(/^0/, ''), 'the number shown and the number dialled differ');
+  for (const [shown, dial] of CONTACT.phones) {
+    assert.match(shown, /^\+?[\d ]{7,}$/);
+    assert.equal(dial, '+234' + shown.replace(/\D/g, '').replace(/^0/, ''), `${shown}: the number shown and the number dialled differ`);
+  }
   assert.ok(CONTACT.addr);
 });
 

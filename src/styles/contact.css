@@ -42,7 +42,7 @@
 .tels a:hover { color: var(--accent-text); }
 .tel-sep { opacity: 0.5; white-space: pre-wrap; }
 .contact-row .tels { font-size: 12.5px; font-size: max(12.5px, min(14.5px, calc((100cqw - 55px) / 15.6))); }
-.contact-row .tels a { padding: 12px 0; }
+.contact-row .tels a { padding: 14px 0; }      /* a thumb's height, without moving the line */
 
 @media (max-width: 940px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }

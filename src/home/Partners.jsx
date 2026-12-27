@@ -3,15 +3,13 @@
 import { FadeIn } from '../components/effects.jsx';
 import { SectionHead } from '../components/SectionHead.jsx';
 import { SwipeHint } from '../components/SwipeHint.jsx';
-import { PARTNERS, partnerLogo } from '../content/home.js';
+import { PARTNERS, PARTNERS_HEAD, partnerLogo } from '../content/home.js';
 
 export function Partners() {
   return (
     <section id="partners" data-hud="Partners" className="sec">
       <div className="fs-wrap">
-        <SectionHead label="Our Partners" lead="Platform, engineering, and security alliances — so every deployment lands with the right muscle behind it.">
-          We don&rsquo;t build <span className="text-gradient-gold">alone</span>
-        </SectionHead>
+        <SectionHead {...PARTNERS_HEAD} />
         <div className="ptn-grid swipe-row">
           {PARTNERS.map((p, i) => (
             <FadeIn key={p.slug} delay={i * 0.09} className="fill">
