@@ -23,14 +23,3 @@ export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-mo
 /** Phones and tablets: the layout with the bottom bar (the CSS breakpoint of the same size).
     Effects that cost battery run lighter there. */
 export const onPhone = () => window.matchMedia('(max-width: 940px)').matches;
-
-/* A visitor whose device asks for less motion can still press "Play the animation" in the
-   services section. That choice is remembered; it covers that section only. */
-const PLAY_KEY = 'laive-play';
-let playing = false;
-try { playing = localStorage.getItem(PLAY_KEY) === '1'; } catch (e) { /* private mode */ }
-export const playChosen = () => playing;
-export function choosePlay(on) {
-  playing = on;
-  try { localStorage.setItem(PLAY_KEY, on ? '1' : '0'); } catch (e) { /* lasts for this visit */ }
-}

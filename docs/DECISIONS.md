@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-27 — Every animation plays on scroll, for everyone; no play or stop button
+**Why:** the owner's words: "The animation should always play automatically as you scroll. No animation should be paused until a
+button is clicked." Devices set to less motion had a "Play the animation" button in the services section, and phones held
+sideways a still picture. Both now get the animation itself, and the quote, the process steps and the section fades play there too.
+**How:** the still version is gone. Less motion now means calmer, not off: things fade in place instead of sliding, tilting or
+blurring, and bands and particles drift at about half speed. The services animation only moves as fast as the visitor scrolls.
+**Trade-off:** visitors who are sensitive to motion can no longer switch the services animation off. Replaces the two older
+entries on less motion below where they differ.
+
 ## 2026-12-27 — No opening screen; everything needed for the first screen in one trip
 **Why:** the owner wants headline and buttons ready in under 2 seconds, also on slow 4G. The count to 100 alone cost 1.8
 seconds on every connection. Asked to choose, he removed it and let the logo come in around the headline.
@@ -18,7 +27,7 @@ and without scripts. The script turns it into the booking window.
 
 ## 2026-12-27 — Movement for visitors who ask for less motion: gentler, not off
 **Why:** the owner's device has that setting and he asked, several times, why things stood still. Logos, testimonials and particles
-drift at about half speed there; the services animation waits for its button; nothing jumps or zooms.
+drift at about half speed there; nothing jumps or zooms.
 
 ## 2026-12-27 — Pages come from a list
 **Why:** case studies and a blog are next. One frame, one HTML template and a list of pages mean a new page is one file and one

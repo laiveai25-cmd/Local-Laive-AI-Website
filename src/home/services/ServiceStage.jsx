@@ -107,8 +107,7 @@ function drawLight(parts, u) {
   });
 }
 
-/** still: false = follows the scroll; true = the opened block at rest; "ai" = the AI chapter at rest. */
-export default memo(function ServiceStage({ ref, still = false }) {
+export default memo(function ServiceStage({ ref }) {
   const svg = useRef(null), last = useRef(-1), roomy = useRef(false);
   const parts = useRef({ plate: [], lit: [], glow: [], ring: [], flow: [], name: [], litName: [], token: [], port: [], col: [], eye: [], core: [], spill: [], loose: {}, card: {}, wire: {} });
   const keep = (kind, key) => (el) => { parts.current[kind][key] = el; };
@@ -119,8 +118,8 @@ export default memo(function ServiceStage({ ref, still = false }) {
     const open = seg(u, T.sell - 26, T.sell + 22), link = seg(u, T.ai, T.ai + 30);
     const ys = STARTS.map((_, i) => mix(mix(CLOSED[i], OPEN[i], open), LINKED[i], link));
     drawPlates(parts.current, u, ys, open, link);
-    if (!still) drawLoose(parts.current, u, ys, open);
-    if (still !== true) drawAi(parts.current, u, ys, roomy.current);
+    drawLoose(parts.current, u, ys, open);
+    drawAi(parts.current, u, ys, roomy.current);
     drawLight(parts.current, u);
   };
 
@@ -131,7 +130,7 @@ export default memo(function ServiceStage({ ref, still = false }) {
       const { width: w, height: h } = svg.current.getBoundingClientRect();
       roomy.current = w / Math.max(0.01, Math.min(w / 600, h / 620)) > 740;
       const u = last.current; last.current = -1;
-      draw(still === 'ai' ? T.end : still ? T.ai + 50 : Math.max(0, u));
+      draw(Math.max(0, u));
     };
     const ro = new ResizeObserver(measure);
     ro.observe(svg.current); measure();
@@ -175,12 +174,12 @@ export default memo(function ServiceStage({ ref, still = false }) {
           </g>
         </g>
       ))}
-      {still !== true && AI_CARDS.map(({ key }) => <path key={key} ref={keep('wire', key)} className="ai-wire" opacity="0" />)}
-      {still !== true && AI_CARDS.map(({ key }, n) => {
+      {AI_CARDS.map(({ key }) => <path key={key} ref={keep('wire', key)} className="ai-wire" opacity="0" />)}
+      {AI_CARDS.map(({ key }, n) => {
         const Art = AI_ART[key];
         return <g key={key} ref={keep('card', key)} opacity="0"><g className="ls-float" style={{ animationDelay: `${(-n * 1.3).toFixed(1)}s` }}><Art /></g></g>;
       })}
-      {!still && LOOSE.map(({ key }, n) => {
+      {LOOSE.map(({ key }, n) => {
         const Art = LOOSE_ART[key];
         return <g key={key} ref={keep('loose', key)}><g className="ls-float" style={{ animationDelay: `${(-n * 1.7).toFixed(1)}s` }}><Art /></g></g>;
       })}

@@ -36,17 +36,6 @@ export function useCountUp(target, started, dur = 1500) {
   return v;
 }
 
-/** Live result of a CSS media query. False in the HTML written at build time; the real answer
-    follows as soon as the page starts. */
-export function useMedia(q) {
-  const watch = useCallback((fn) => {
-    const mq = window.matchMedia(q);
-    mq.addEventListener('change', fn);
-    return () => mq.removeEventListener('change', fn);
-  }, [q]);
-  return useSyncExternalStore(watch, () => window.matchMedia(q).matches, () => false);
-}
-
 /** The [data-hud] section currently in the middle of the screen: { i, name, total }.
     Shared by the desktop side-HUD and the mobile dock. */
 export function useActiveSection() {

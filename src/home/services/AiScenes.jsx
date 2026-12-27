@@ -3,8 +3,7 @@
      Sell more        the phone gets its quote, and the quote is logged
      Run leaner       the customer is typed once and filed everywhere; month-end fills itself
      Stay in control  the approval moves desk to desk and leaves a time at each one
-   Moving parts have the class `ac` and play from the start once the card has risen (.run);
-   at rest the drawing is the finished state, which is what the still version shows. */
+   Moving parts have the class `ac` and play from the start once the card has risen (.run). */
 import { Bubble, Card, Laptop, Phone, SYSTEMS, Slip, Typing } from './scene-parts.jsx';
 
 const Tick = ({ x, y, r }) => (

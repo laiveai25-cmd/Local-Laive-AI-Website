@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 — 2026-12-27 · Everything plays by itself
+
+### Changed
+- "Play the animation" and "Stop the animation" are gone. The services animation plays as you scroll on every device,
+  also where less motion is asked for.
+- On those devices the quote now lights up word by word, the process line fills, and sections, the menu and the hero's
+  small print fade in; they used to jump straight to the end.
+- Phones held sideways get the services animation too, with its own layout, instead of a still picture.
+
 ## 3.0.0 — 2026-12-27 · Under two seconds, QA and refactor (branch `main-copy`)
 
 ### Changed

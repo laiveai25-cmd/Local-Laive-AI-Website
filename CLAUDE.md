@@ -23,10 +23,11 @@ explain steps click by click, and change the live site only through GitHub.
 5. Phones are half the job. Check 390, 360 and a phone on its side; `smoke.py` fails on text under
    12px, taps under 44px and anything past the edge. Keep heavy effects (blur, grain) off phones.
 6. The page is written to HTML at build time, then brought to life: never read `window`, the date or a
-   random number while rendering, only in effects or handlers (use `useMedia` for screen size).
-7. Every animation must respect `prefers-reduced-motion` and `SETTINGS.motion`. The owner's own device asks
-   for less motion and he still wants the site alive: give those visitors a gentler version (about half
-   speed, no jumps), not a frozen one.
+   random number while rendering, only in effects or handlers.
+7. **Every animation plays by itself as you scroll, on every device. Never put one behind a button, and never
+   freeze one** (the owner's rule; `smoke.py` checks it). Devices that ask for less motion (`prefers-reduced-motion`,
+   the owner's own is one) get a calmer version: things fade in place and drift at about half speed
+   (`styles/motion-off.css`). `SETTINGS.motion = false` still turns everything off, for everyone.
 8. Scroll effects subscribe to the one shared loop (`useScrollFrame`); never add
    your own scroll listener.
 9. Images go in `public/assets/…` as WebP at about 3× the size they are shown. Delete any you stop using
@@ -59,11 +60,10 @@ explain steps click by click, and change the live site only through GitHub.
 | Tests | `tests/` (`npm test`; `VISUAL=1 npm test` adds behaviour, speed and screenshots) |
 
 ## Open items (27 Dec 2026)
-- Versions 2.1.0 to 3.0.0 went to `main-copy` on 27 Dec. Not live until the owner merges into `main`.
+- Versions 2.1.0 to 3.0.0 went to `main-copy` on 27 Dec; 3.1.0 waits for the owner's "push it". Live once he merges into `main`.
 - Services wording is a draft until the owner picks from the copy options document.
-- The site offers a 30-minute demo, some brand files a 20-minute session. Owner to choose one.
-- Check in Vercel that Web Analytics is switched on: the page now loads the script Vercel serves itself.
+- The site offers a 30-minute demo, Cal.com books 60 minutes, some brand files say 20. Owner to choose one.
 - For the owner to decide: small grey text on dark is 4.1-4.4:1 (4.5 is the guideline; `--ink-400`); the Google
   description still says "IT advisory and implementation firm" while the hero adds "Software"; the Eric Schmidt
   line is a paraphrase shown in quote marks; there is no privacy notice, and booking collects names and emails.
-- `graingraze.org` (testimonial link) could not be opened from the build environment: click it once.
+- `graingraze.org` (testimonial link) opens the farm app's staff sign-in page. Owner to decide whether to keep the link.

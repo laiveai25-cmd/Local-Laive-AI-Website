@@ -57,20 +57,20 @@ public/ ───────────────┘          ├─ assets/
 - **Gold particles:** `components/ParticleField.jsx` is one canvas fixed behind the whole page (`z-index: -1`
   inside the page wrapper), so a section that needs them hidden gets its own background. How strong, many and
   fast they are below the hero is `SETTINGS.field` in `src/lib/settings.js`.
-- **Sliding bands:** `useMarquee({ speed })`; it stops when out of sight and for less motion.
+- **Sliding bands:** `useMarquee({ speed })`; it stops when out of sight, and slides gently where less motion is asked for.
 - **Light/dark:** never write a fixed colour in a component. Use the theme variables (`--text`, `--page`,
   `rgba(var(--tint),0.1)` for a faint overlay, `--accent-text` for small gold text). Light values live
   in `styles/theme-light.css`; `useTheme()` is for code that draws, such as the hero canvas.
 - **Services (`src/home/services/`):**
   - `stage-map.js`: the timeline (`T`, `JOBS`) and where everything stands. Change timing and positions here.
-  - `Services.jsx`: the pinned section and its copy, and the still version.
+  - `Services.jsx`: the pinned section and its copy. One version for every screen and device.
   - `ServiceStage.jsx`: draws the picture for a moment on the timeline, without re-rendering.
   - `PlateParts.jsx`, `plate-shape.js`: the platforms with their smooth corners, the raised icon blocks and the light core.
   - `LooseScenes.jsx`, `AiScenes.jsx`: the small looping scenes, built from `scene-parts.jsx`. An AI card
     gets the class `run` when it rises, which starts its loop.
   - How much scrolling it takes: `--svc-pace` in `styles/services.css` (7 screens on laptops, 5 on phones).
-- **Motion:** `MOTION` (0 = off) and `motionStill()` from `lib/settings.js`; CSS uses
-  `var(--mo)` and `[data-motion="off"]`, plus `prefers-reduced-motion`.
+- **Motion:** everything plays by itself (CLAUDE.md, rule 7). `MOTION` (0 = off) and `prefersReducedMotion()` from
+  `lib/settings.js`; CSS uses `var(--mo)`. The calmer versions are in `styles/motion-off.css`.
 
 ## Adding a page
 1. Create `src/pages/about.jsx`. Put its sections in `src/about/` and its words in `src/content/about.js`.
