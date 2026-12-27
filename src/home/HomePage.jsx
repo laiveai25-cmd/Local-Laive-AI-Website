@@ -1,19 +1,22 @@
 /* laiveai.com home page: the sections in order, plus the site chrome around them. */
 import { useCallback, useState } from 'react';
 import { Cursor, Grain, ScrollProgress, SectionHud } from '../components/effects.jsx';
-import { Ticker } from '../components/Ticker.jsx';
+import { ParticleField } from '../components/ParticleField.jsx';
+import { WordBand } from '../components/Ticker.jsx';
 import { BookingModal } from '../layout/Booking.jsx';
 import { Footer } from '../layout/Footer.jsx';
 import { Dock, Menu, Nav } from '../layout/Nav.jsx';
+import { TAGLINE } from '../content/site.js';
 import { MOTION, SETTINGS } from '../lib/settings.js';
 import { Clients } from './Clients.jsx';
 import { Contact } from './Contact.jsx';
-import { Hero, Preloader } from './Hero.jsx';
+import { Hero } from './Hero.jsx';
 import { Numbers } from './Numbers.jsx';
 import { Partners } from './Partners.jsx';
+import { Preloader } from './Preloader.jsx';
 import { Process } from './Process.jsx';
-import { Products } from './Products.jsx';
 import { Quote } from './Quote.jsx';
+import { Services } from './services/Services.jsx';
 import { Testimonials } from './Testimonials.jsx';
 import { Why } from './Why.jsx';
 
@@ -32,13 +35,14 @@ export function HomePage() {
   return (
     <div
       data-motion={MOTION ? 'on' : 'off'}
-      style={{ '--mo': MOTION || 1, '--lgi': SETTINGS.glass, background: 'var(--ink-950)', minHeight: '100vh' }}>
-      <Nav onBook={openBooking} onMenu={openMenu} />
+      style={{ '--mo': MOTION || 1, '--lgi': SETTINGS.glass }}>
+      <ParticleField />
+      <Nav onBook={openBooking} />
       <Menu open={menu} onClose={closeMenu} onBook={openBooking} />
       <main>
-        <Hero introDone={intro.revealed} onBook={openBooking} particles={SETTINGS.particles} speed={MOTION} />
-        <Ticker items={['The products that make it happen']} solo ariaLabel="Laive AI outcomes" />
-        <Products onBook={openBooking} />
+        <Hero introDone={intro.revealed} onBook={openBooking} />
+        <WordBand>{TAGLINE}</WordBand>
+        <Services onBook={openBooking} />
         <Why />
         <Numbers />
         <Process />
@@ -54,7 +58,7 @@ export function HomePage() {
       <Grain enabled={SETTINGS.grain} />
       <ScrollProgress />
       <SectionHud />
-      <Dock onBook={openBooking} onMenu={openMenu} />
+      <Dock on={intro.revealed} onBook={openBooking} onMenu={openMenu} />
       {!intro.gone && <Preloader onReveal={onReveal} onGone={onGone} />}
     </div>
   );

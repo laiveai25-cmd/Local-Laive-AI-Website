@@ -1,6 +1,5 @@
-/* Entry point for the home page (src/pages/home/index.html). */
-import { createRoot } from 'react-dom/client';
-import '../../styles/index.css';
-import { HomePage } from '../../home/HomePage.jsx';
+/* Runs in the browser: takes over the ready-made HTML of the home page. */
+import { hydrateRoot } from 'react-dom/client';
+import { Page } from './Page.jsx';
 
-createRoot(document.getElementById('root')).render(<HomePage />);
+hydrateRoot(document.getElementById('root'), <Page />);

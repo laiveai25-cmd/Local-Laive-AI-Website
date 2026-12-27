@@ -1,6 +1,6 @@
 /* One shared, smoothed scroll loop. Every scroll-driven effect subscribes here
    instead of adding its own scroll listener (design-language rule §8). */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MOTION } from './settings.js';
 
 const ScrollBus = {
@@ -28,6 +28,13 @@ export function useScrollFrame(fn, deps = []) {
     ScrollBus.subs.add(fn);
     return () => ScrollBus.subs.delete(fn);
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** True once the page has scrolled past at() pixels, false again above it. */
+export function useScrolledPast(at) {
+  const [past, setPast] = useState(false);
+  useScrollFrame((y, v, raw) => setPast(raw > at()));
+  return past;
 }
 
 /** Cache an element's document-space top/height (refreshed on resize/load). */

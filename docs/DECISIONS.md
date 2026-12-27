@@ -1,5 +1,25 @@
 # Decisions
 
+## 2026-12-24 — Light mode as variables, dark by default
+**Why:** Owner's choice: visitors first see the dark site, with a switch. Every colour that was
+fixed for dark is now a variable in `tokens/colors.css` ("Theme hooks") with its old value, and
+`styles/theme-light.css` holds only what differs. Dark therefore looks as it did.
+**Text:** small gold text in light mode uses `#86650E`, because the brand golds are too pale to read
+on cream. All light-mode text measures at least 4.5:1.
+**Turned down:** following the device setting; a light mode that keeps the hero dark.
+
+## 2026-12-24 — Services by business result, one AI service
+**Why:** Laive AI now sells IT services well beyond AI. The owner chose to group them by result and
+to drop the three AI product names from the site. Cybersecurity is not listed: it is a partner's
+service (Vendetta Security). Only problems the owner confirmed with clients are named.
+**Less motion:** the section stays still for visitors whose device asks for that, but offers a button to
+play it (`choosePlay` in `lib/settings.js`), because the owner's own computer has the setting or a small
+window and saw only the still picture. Windows as short as 430px now get the animated version.
+**The AI chapter** stays on the layers instead of cutting to a separate window (owner's choice), so the
+story that starts with four problems ends with the same four solved. An approval is still given by a
+person in the scene, matching the text: AI moves it along, it does not decide. All details in the
+scenes (times, "Quote logged") are illustrative.
+
 ## 2026-12-12 — GitHub is the master copy (not Claude Design)
 **Why:** The owner chose to make future changes in GitHub with Claude. A Claude Design
 re-export would bring back the deleted files and undo the refactor.
@@ -46,8 +66,32 @@ phone menu button; the grain's CSS is unchanged and hiding it removes the differ
 is browser compositing, not the site. Two original runs also differ on 6 of 62 screens
 (product demo timing), which is why the comparison uses two runs of the original.
 
-## Open — pre-render HTML for search engines
-Today the HTML has an empty `<div id="root">`; content appears after JavaScript runs.
-Google usually handles this, other engines and link previews less so. Next step:
-render each page to HTML at build time (react-dom/server) and hydrate. Pick this up
-with the first service pages.
+## 2026-12-24 — The page is written to HTML at build time
+**Why:** visitors saw a blank page until the script ran, and search engines other than Google saw nothing.
+`build.mjs` renders `Page.jsx` with `react-dom/server` (already installed with React) and the browser takes
+over with `hydrateRoot`. No new library, same look.
+**Rules it brings:** rendering must give the same result on the build machine and in the browser, so no
+`window`, dates or random numbers there. The footer year is set again on opening for that reason.
+**Turned down:** moving to Next.js or Astro. One page does not need a framework.
+
+## 2026-12-24 — Phones: bottom bar books, top bar stays light
+**Why:** two booking buttons and two menu buttons were on screen all the time. The owner chose the bottom bar
+for menu, section name and booking, and the top bar for logo and light/dark switch. On the first screen the
+bottom booking button is outlined, because the hero has its own gold one.
+Also chosen: services in about five screens of scrolling (was seven), testimonials as a row to swipe, tighter
+spacing, and lighter effects (no blurred glass, still grain, fewer hero strokes at half the frame rate).
+
+## 2026-12-25 — One particle field behind the whole page (on trial)
+**Why:** the owner wanted to see the hero's particles carried through every section, faintly.
+**How:** one fixed canvas instead of one per section: the streams stay in place and dim as the hero scrolls
+away. Chosen: 37.5% strength (raised by half from 25% after seeing it), half the particles, 60% of the speed, a gentler push from the pointer, 18.75% behind
+the services animation, fewer frames on phones. Visitors who ask for less motion get a slow drift in every section
+(it first stood still below the hero for them, and the owner reported it as not animated).
+**To undo:** set `strength` and `strengthInServices` to 0 in `SETTINGS.field`.
+
+## 2026-12-24 — One style file per section
+**Why:** `site.css` had grown to 690 lines, and the same looks were also written inline in the components, so
+phone rules could not reach them. Styles now sit in one file per section with its phone rules at the end.
+**Proof:** laptop screens in both modes compared before and after the clean-up. What changed: the sliding
+logo and framework bands (they now rest when out of sight and for visitors who ask for less motion), images
+(new files, same picture), and hairline smoothing inside one small animated card.

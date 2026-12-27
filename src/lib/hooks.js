@@ -1,5 +1,5 @@
 /* Small shared hooks. Each replaces logic that was copied in several places. */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** [ref, inView] — flips to true the first time the element is visible, then stops watching. */
 export function useInView(threshold = 0.4) {
@@ -34,28 +34,24 @@ export function useCountUp(target, started, dur = 1500) {
   return v;
 }
 
-/** Live result of a CSS media query. */
+/** Live result of a CSS media query. False in the HTML written at build time; the real answer
+    follows as soon as the page starts. */
 export function useMedia(q) {
-  const [m, setM] = useState(() => window.matchMedia(q).matches);
-  useEffect(() => {
+  const watch = useCallback((fn) => {
     const mq = window.matchMedia(q);
-    const fn = () => setM(mq.matches);
     mq.addEventListener('change', fn);
     return () => mq.removeEventListener('change', fn);
   }, [q]);
-  return m;
+  return useSyncExternalStore(watch, () => window.matchMedia(q).matches, () => false);
 }
 
 /** The [data-hud] section currently in the middle of the screen: { i, name, total }.
     Shared by the desktop side-HUD and the mobile dock. */
 export function useActiveSection() {
-  const [cur, setCur] = useState({ i: 1, name: 'HERO', total: 0 });
-  useLayoutEffect(() => {
-    setCur((c) => ({ ...c, total: document.querySelectorAll('[data-hud]').length }));
-  }, []);
+  const [cur, setCur] = useState({ i: 1, name: 'Hero', total: 0 });
   useEffect(() => {
     const secs = Array.from(document.querySelectorAll('[data-hud]'));
-    if (!secs.length) return;
+    setCur((c) => ({ ...c, total: secs.length }));
     const io = new IntersectionObserver((ents) => {
       ents.forEach((e) => {
         if (e.isIntersecting) setCur({ i: secs.indexOf(e.target) + 1, name: e.target.dataset.hud, total: secs.length });

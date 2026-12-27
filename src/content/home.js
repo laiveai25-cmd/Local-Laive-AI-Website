@@ -2,29 +2,58 @@
 
 export const HERO_CHIPS = [['50–60%', 'ROI'], ['24/7', 'OPERATION'], ['0', 'NEW HIRES']];
 
-export const PRODUCTS = [
+/* ---- Services: the pinned scroll section. DRAFT wording, waiting for the owner's pick
+   from the copy options document. `services` are [icon, name, one line].
+   `tag` is the small gold line above a title, shown as typed; without one it is the name in capitals. ---- */
+export const SERVICES_INTRO = {
+  tag: 'WE FIX',
+  title: 'The stale way of working.',
+  lead: 'You probably send quotes manually on WhatsApp and build month-end in Excel. The same customer is typed into several systems, and approvals wait on a phone call.',
+};
+
+export const SERVICES = [
   {
-    i: '01', key: 'engage', icon: 'bot', tag: 'AI SALES AGENTS', name: 'Laive Engage',
-    lead: 'Bespoke AI sales agents that engage prospects, qualify leads, and book meetings — around the clock.',
-    caps: ['Inbound & outbound engagement', 'Lead qualification & routing', 'Appointment scheduling', 'CRM updates & sales insights'],
-    outcome: 'Faster sales cycles. Higher conversion.',
+    key: 'sell', name: 'Sell more', tag: 'We help you: SELL MORE', title: 'Every enquiry lands in one place, with a next step.',
+    lead: 'Leads and quotes come out of personal WhatsApp chats and into one pipeline your whole sales team can see.',
+    services: [
+      ['users', 'CRM and sales pipeline', 'who asked, what you quoted, who follows up'],
+      ['globe', 'Websites and customer apps', 'built for your brand, or under your label'],
+      ['bot', 'AI sales agents', 'answer, qualify and book, day or night'],
+    ],
   },
   {
-    i: '02', key: 'assist', icon: 'headset', tag: 'AI SUPPORT AGENTS', name: 'Laive Assist',
-    lead: 'Always-on support that resolves tickets, escalates intelligently, and learns from every interaction.',
-    caps: ['24/7 customer support', 'Ticket handling & resolution', 'Intelligent human escalation', 'Continuous learning'],
-    outcome: 'Lower support costs. Faster responses.',
+    key: 'run', name: 'Run leaner', tag: 'We help you: RUN LEANER', title: 'Month-end comes out of the system, not a spreadsheet.',
+    lead: 'Sales, stock and finance work from one record, so a transaction is typed once and turns up everywhere it should.',
+    services: [
+      ['database', 'ERP deployment', 'finance, stock, HR and purchasing together'],
+      ['workflow', 'Workflow automation', 'documents move without being re-typed'],
+      ['headset', 'Managed IT support', 'someone to call when it stops working'],
+    ],
   },
   {
-    i: '03', key: 'auto', icon: 'workflow', tag: 'PROCESS AUTOMATION', name: 'Laive Automation Suite',
-    lead: 'AI-powered workflows that connect your systems, data, and teams — removing manual work and bottlenecks.',
-    caps: ['End-to-end process automation', 'System & API integration', 'Data orchestration & handoffs', 'Intelligent decision logic'],
-    outcome: 'Greater efficiency. Fewer errors.',
+    key: 'control', name: 'Stay in control', tag: 'We help you: STAY IN CONTROL', title: 'You can see who approved it, and when.',
+    lead: 'Approvals follow one route and leave a record at every step, on infrastructure that somebody is watching.',
+    services: [
+      ['layers', 'Enterprise architecture', 'what connects to what, and what to retire'],
+      ['cloud', 'Cloud and infrastructure', 'hosting, backup and access, set up properly'],
+      ['bar-chart', 'Data and BI dashboards', 'the figures management asks for, kept current'],
+    ],
   },
 ];
 
+export const AI_SERVICE = {
+  key: 'ai', name: 'AI and automation', title: 'One AI service, working across all three.',
+  lead: 'It answers enquiries, sorts support requests and moves documents between your systems. When something needs judgement, it goes to a person with the full history attached.',
+  services: [
+    ['message-circle', 'Answers', 'quotes and enquiries, day or night'],
+    ['database', 'Sorts', 'one record, filed in every system'],
+    ['check', 'Processes', 'approvals moved on, with a record kept'],
+  ],
+  cta: 'See it on your operation',
+};
+
 export const REASONS = [
-  { icon: 'target', i: '01', title: 'Outcome-driven, not tool-driven', text: 'We start with your business goals, then design the right AI workflows to achieve them. Outcome as a Service — nothing less.' },
+  { icon: 'target', i: '01', title: 'Outcome-driven, not tool-driven', text: 'We start with your business goals, then design the right AI workflows to achieve them. Growth as a Service — nothing less.' },
   { icon: 'user-minus', i: '02', title: 'Zero hiring burden', text: 'New capability without new headcount. Your AI workforce scales up and down with demand.' },
   { icon: 'shield-check', i: '03', title: 'Risk-managed deployment', text: 'Architecture, security, and integration handled end-to-end — governed by recognised AI frameworks.' },
   { icon: 'sliders-horizontal', i: '04', title: 'Tailored to you', text: 'Not one-size-fits-all. Every agent and workflow is built around your real operations.' },
@@ -45,9 +74,12 @@ export const STEPS = [
   { icon: 'repeat', title: 'Optimize', text: 'Real-time tracking, feedback & error handling, incremental enhancements — your agents keep getting better.' },
 ];
 
+export const clientLogo = (slug) => `/assets/clients/${slug}.webp`;
+export const partnerLogo = (slug) => `/assets/partners/${slug}.webp`;
+
 /** [logo file name in /public/assets/clients, company name] */
 export const CLIENTS = [
-  ['aerofocus', 'AeroFocus'], ['alxal', 'ALXAL'], ['ocean', 'Ocean'],
+  ['grain-graze', 'Grain-Graze Agricultural & Consultancy'], ['alxal', 'ALXAL'], ['ocean', 'Ocean'],
   ['jdaniya', 'J Daniya Luxury Textile'], ['flybird', 'Flybird'], ['vision', 'Vision Concept Aviation'],
   ['yoshi', 'Yoshi Football Academy'], ['house10', 'House 10 Apartments'], ['smn', 'SMN Motorsport'],
 ];

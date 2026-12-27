@@ -1,0 +1,101 @@
+/* The small looping scenes on the services stage: the loose work (ls-, sc) and the AI
+   chapter (ai-, ac). Drawn in home/services/LooseScenes.jsx and AiScenes.jsx.
+   A scene sets its loop length with --d; the percentages below are moments in that loop. */
+
+:root {
+  /* the plates */
+  --svc-name: #CFC6B2; --beam-edge: rgba(247,214,74,0.6); --svc-top: #24211D; --svc-wl: #1A1816; --svc-wr: #131110;
+  /* cards, screens and forms */
+  --ls-screen: #141210; --ls-base: #3A3631; --ls-headc: rgba(255,255,255,0.2); --ls-badc: rgba(229,83,61,0.28); --ls-slip: #F3EEE4; --ls-card: #2A2723; --ls-edge: rgba(255,255,255,0.2); --ls-in: rgba(255,255,255,0.1); --ls-out: #22402F;
+  /* the AI chapter */
+  --ai-ok: #2F8F5B; --ai-out: #4A3A0C;
+}
+
+/* the loose work: four small scenes. Every moving part has class sc and runs on its scene's clock (--d). */
+.ls-card { fill: var(--ls-card); stroke: var(--ls-edge); }
+.ls-screen { fill: var(--ls-screen); }
+.ls-base { fill: var(--ls-base); stroke: var(--ls-edge); }
+.ls-wa { fill: #1F7A5A; } .ls-wat { font-family: var(--font-body); font-weight: 700; font-size: 11.5px; fill: #fff; }
+.ls-badge { fill: rgb(var(--bad)); } .ls-badget { font-family: var(--font-body); font-weight: 700; font-size: 10.5px; fill: #fff; }
+.ls-h { font-family: var(--font-body); font-weight: 700; font-size: 14px; fill: var(--text-strong); }
+.ls-t { font-family: var(--font-body); font-size: 10.5px; fill: var(--text); }
+.ls-lab { font-weight: 700; } .ls-count { font-weight: 700; fill: var(--accent-text); }
+.ls-in { fill: var(--ls-in); } .ls-out { fill: var(--ls-out); }
+.ls-dot { fill: var(--text-muted); animation: ls-dot 0.9s ease-in-out infinite; }
+@keyframes ls-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3.5px); } }
+.ls-cell { fill: var(--ls-in); stroke: var(--ls-edge); stroke-width: 0.75; }
+.ls-head { fill: var(--ls-headc); }
+.ls-num { fill: var(--text-muted); }
+.ls-sel { fill: none; stroke: var(--accent); stroke-width: 2; }
+.ls-bad { fill: var(--ls-badc); stroke: rgb(var(--bad)); }
+.ls-badt { fill: var(--bad-text); font-weight: 700; }
+.ls-line { fill: none; stroke: var(--ls-edge); } .ls-dash { stroke-dasharray: 4 5; animation: ls-dash calc(1.2s / max(var(--mo), 0.001)) linear infinite; }
+@keyframes ls-dash { to { stroke-dashoffset: -18; } }
+.ls-node { fill: var(--ls-in); stroke: var(--ls-edge); }
+.ls-slip { fill: var(--ls-slip); stroke: var(--accent); stroke-width: 1.2; }
+.ls-sign { fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; }
+.ls-ringp { animation: ls-ring 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ls-ring { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.ls-float { animation: ls-float calc(6s / max(var(--mo), 0.001)) ease-in-out infinite; }
+@keyframes ls-float { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(7px); } }
+
+.sc { animation-duration: calc(var(--d, 7s) / max(var(--mo), 0.001)); animation-iteration-count: infinite; animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+.s1 { animation-name: sc1; } .s2 { animation-name: sc2; } .s3 { animation-name: sc3; } .s4 { animation-name: sc4; } .s5 { animation-name: sc5; }
+@keyframes sc1 { 0%, 4% { opacity: 0; transform: translateY(10px); } 10%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes sc2 { 0%, 22% { opacity: 0; transform: translateY(10px); } 28%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes sc3 { 0%, 38% { opacity: 0; transform: translateY(10px); } 44%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes sc4 { 0%, 54% { opacity: 0; transform: translateY(10px); } 60%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes sc5 { 0%, 68% { opacity: 0; transform: translateY(10px); } 74%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+.s-typ { animation-name: sc-typ; } @keyframes sc-typ { 0%, 12% { opacity: 0; } 14%, 21% { opacity: 1; } 23%, 100% { opacity: 0; } }
+.sc-buzz { animation: sc-buzz calc(7s / max(var(--mo), 0.001)) linear infinite; }
+@keyframes sc-buzz { 0%, 68%, 76%, 100% { transform: none; } 69.5%, 72.5% { transform: translateX(-3px) rotate(-1.2deg); } 71%, 74% { transform: translateX(3px) rotate(1.2deg); } }
+.s-cell, .s-sel { animation-delay: calc(var(--k) * 0.18s / max(var(--mo), 0.001)); }
+.s-cell { animation-name: sc-cell; } @keyframes sc-cell { 0% { opacity: 0; } 3%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
+.s-sel { opacity: 0; animation-name: sc-sel; animation-timing-function: step-end; animation-fill-mode: none; } @keyframes sc-sel { 0% { opacity: 1; } 2.6%, 100% { opacity: 0; } }
+.s-err { animation-name: sc-err; } @keyframes sc-err { 0%, 30% { opacity: 0; transform: none; } 32% { opacity: 1; transform: translateX(-4px); } 35% { transform: translateX(4px); } 38% { transform: translateX(-3px); } 41%, 70% { opacity: 1; transform: none; } 74%, 100% { opacity: 0; transform: none; } }
+.s-type { transform-box: fill-box; transform-origin: 0 50%; }
+.s-type.t1 { animation-name: sc-t1; } .s-type.t2 { animation-name: sc-t2; } .s-type.t3 { animation-name: sc-t3; }
+@keyframes sc-t1 { 0%, 3% { transform: scaleX(0); opacity: 1; } 14%, 90% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@keyframes sc-t2 { 0%, 32% { transform: scaleX(0); opacity: 1; } 43%, 90% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@keyframes sc-t3 { 0%, 61% { transform: scaleX(0); opacity: 1; } 72%, 90% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+.s-slip { animation-name: sc-slip; animation-timing-function: ease-in-out; }
+@keyframes sc-slip { 0% { transform: translateX(-70px); opacity: 0; } 5%, 10% { transform: translateX(-70px); opacity: 1; } 24%, 66% { transform: translateX(0); opacity: 1; } 84%, 92% { transform: translateX(70px); opacity: 1; } 100% { transform: translateX(70px); opacity: 0; } }
+.s-wait { animation-name: sc-wait; } @keyframes sc-wait { 0%, 26% { opacity: 0; } 30% { opacity: 1; } 38% { opacity: 0.3; } 46% { opacity: 1; } 54% { opacity: 0.3; } 62% { opacity: 1; } 68%, 100% { opacity: 0; } }
+.s-ring { animation-name: sc-ringv; } @keyframes sc-ringv { 0%, 30% { opacity: 0; } 34%, 62% { opacity: 1; } 66%, 100% { opacity: 0; } }
+
+/* the AI chapter: the same scenes, solved. Parts have class ac and play from the start once the
+   card has risen (.run); at rest they show the finished state. */
+.ai-card { stroke: var(--accent); stroke-width: 1.8; }
+.ai-mark { fill: url(#svcTop); stroke: #FFF6D6; stroke-width: 1; }
+.ai-markt { font-family: var(--font-body); font-weight: 800; font-size: 11px; fill: #17130A; }
+.ai-out { fill: var(--ai-out); stroke: rgba(232,179,23,0.55); stroke-width: 0.8; }
+.ai-doc { fill: #FFFFFF; stroke: #B8860B; stroke-width: 0.8; } .ai-docl { stroke: #B8860B; stroke-width: 1.2; fill: none; }
+.ai-sub { fill: var(--text-muted); }
+.ai-veil { fill: var(--page); opacity: calc(var(--dim, 0) * 0.6); }
+.ai-tick { fill: var(--ai-ok); } .ai-tickp, .ai-okp { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ai-ok { fill: var(--ai-ok); stroke: var(--ai-ok); }
+.ai-pill { fill: var(--ai-ok); } .ai-pillt { fill: #fff; font-weight: 700; }
+.ai-wire { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; animation: ai-wire calc(0.9s / max(var(--mo), 0.001)) linear infinite; }
+@keyframes ai-wire { to { stroke-dashoffset: -18; } }
+.ai-drop { fill: #F7D64A; opacity: 0; }
+.run .ac, .run .ai-drop { animation-duration: calc(var(--d, 6s) / max(var(--mo), 0.001)); animation-iteration-count: infinite; animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+.run .a1 { animation-name: ac1; } .run .a2 { animation-name: ac2; } .run .a3 { animation-name: ac3; } .run .a4 { animation-name: ac4; } .run .a5 { animation-name: ac5; }
+@keyframes ac1 { 0%, 3.6% { opacity: 0; transform: translateY(10px); } 7.9%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes ac2 { 0%, 17.3% { opacity: 0; transform: translateY(10px); } 20.9%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes ac3 { 0%, 23.8% { opacity: 0; transform: translateY(10px); } 27.4%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes ac4 { 0%, 36% { opacity: 0; transform: translateY(10px); } 39.6%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes ac5 { 0%, 30.2% { opacity: 0; } 33.8%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+.a-typ { opacity: 0; } .run .a-typ { animation-name: ac-typ; } @keyframes ac-typ { 0%, 11.5% { opacity: 0; } 13%, 16.6% { opacity: 1; } 17.3%, 100% { opacity: 0; } }
+.a-type, .a-file { transform-box: fill-box; transform-origin: 0 50%; }
+.run .a-type { animation-name: ac-type; } @keyframes ac-type { 0%, 3.6% { transform: scaleX(0); opacity: 1; } 14.4%, 94% { transform: none; opacity: 1; } 98%, 100% { transform: none; opacity: 0; } }
+.run .ai-drop { animation-name: ac-drop; animation-delay: calc(var(--k) * 0.07s); } @keyframes ac-drop { 0%, 14.4% { opacity: 0; transform: translateY(-4px); } 17.3% { opacity: 1; } 23.8% { opacity: 1; transform: translateY(18px); } 25.9%, 100% { opacity: 0; transform: translateY(18px); } }
+.run .a-file { animation-name: ac-file; } @keyframes ac-file { 0%, 23% { transform: scaleX(0); opacity: 1; } 30.2%, 94% { transform: none; opacity: 1; } 98%, 100% { transform: none; opacity: 0; } }
+.run .a-filed { animation-name: ac-filed; } @keyframes ac-filed { 0%, 30.2% { opacity: 0; } 33.8%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+.run .a-cell { animation-name: ac-cell; animation-delay: calc(var(--k) * 0.06s / max(var(--mo), 0.001)); } @keyframes ac-cell { 0%, 24.5% { opacity: 0; } 26.6%, 86% { opacity: 1; } 89%, 100% { opacity: 0; } }
+.run .a-ready { animation-name: ac-ready; } @keyframes ac-ready { 0%, 38.9% { opacity: 0; } 42.5%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+.a-slip { opacity: 0; } .run .a-slip { animation-name: ac-slip; animation-timing-function: ease-in-out; }
+@keyframes ac-slip { 0% { transform: translateX(-70px); opacity: 0; } 2.9%, 8.6% { transform: translateX(-70px); opacity: 1; } 17.3%, 23% { transform: none; opacity: 1; } 31.7%, 34.6% { transform: translateX(70px); opacity: 1; } 38.2%, 100% { transform: translateX(70px); opacity: 0; } }
+.run .a-t1 { animation-name: ac-t1; } .run .a-t2 { animation-name: ac-t2; } .run .a-t3 { animation-name: ac-t3; }
+@keyframes ac-t1 { 0%, 7.2% { opacity: 0; } 10.1%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes ac-t2 { 0%, 20.9% { opacity: 0; } 23.8%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes ac-t3 { 0%, 36% { opacity: 0; } 38.9%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }

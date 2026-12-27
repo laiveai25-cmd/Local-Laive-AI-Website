@@ -1,26 +1,8 @@
 import { BRAND_ASSETS } from '../content/site.js';
 
-/**
- * Laive AI brand image. Always the real asset — never redrawn.
- * kind: "mark" (gold hexagon mark) | "wordmark" (gold LAIVE AI lettering)
- * size: height in px for the mark; the wordmark is drawn at 0.42 × size.
- */
-export function Logo({ kind = 'mark', size = 64, alt = 'Laive AI', style = {}, ...rest }) {
-  const isWordmark = kind === 'wordmark';
-  return (
-    <img
-      src={isWordmark ? BRAND_ASSETS.wordmark : BRAND_ASSETS.mark}
-      alt={alt}
-      draggable={false}
-      style={{
-        height: isWordmark ? size * 0.42 : size,
-        width: 'auto',
-        display: 'block',
-        userSelect: 'none',
-        filter: 'none',
-        ...style,
-      }}
-      {...rest}
-    />
-  );
+/** The Laive AI brand image. Always the real file, never redrawn.
+    kind: "mark" (gold hexagon) or "wordmark" (gold LAIVE AI lettering); height in px. `lazy` for logos far down the page. */
+export function Logo({ kind = 'mark', height, alt = 'Laive AI', lazy = false }) {
+  const { src, ratio } = BRAND_ASSETS[kind];
+  return <img className="logo" src={src} alt={alt} draggable={false} loading={lazy ? 'lazy' : undefined} height={height} width={Math.round(height * ratio)} style={{ height }} />;
 }

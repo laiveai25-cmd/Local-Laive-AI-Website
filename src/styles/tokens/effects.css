@@ -66,5 +66,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  /* .svc-play: the visitor pressed "Play the animation" in the services section */
+  *:not(.svc-play, .svc-play *) { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }

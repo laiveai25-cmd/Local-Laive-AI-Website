@@ -1,5 +1,74 @@
 # Changelog
 
+## 2.2.0 — 2026-12-24 · Phone view and clean-up (branch `main-copy`)
+
+### New
+- Phones: the bottom bar holds the menu, the section you are in and "Book a demo"; the top bar keeps the
+  logo and the light/dark switch.
+- Testimonials are a row to swipe on phones, like the partners.
+- The hero's gold particles run behind the whole page. Below the hero they are fewer, slower and at 37.5% of
+  the strength, and half that behind the services animation.
+- Phone number and email in the contact section and footer open the dialler and the mail app.
+- The page's words are in the HTML before any script runs, for faster opening and for search engines.
+- Tests for all of this: words in the HTML, image weight, text size, tap size, nothing past the edge.
+
+### Changed
+- Services takes about five screens of scrolling on phones (was seven). Laptops as before.
+- Wording, from the owner's comments: "We fix", "We help you: SELL MORE / RUN LEANER / STAY IN CONTROL",
+  and "Why Laive AI" in the menus.
+- Hero: the headline comes first, at 80% of its size, with "We are an AI-Native IT Advisory & Implementation
+  Firm" under it, as wide as the headline.
+- "Built for Leaders: Powered by AI, Driven by Data" in the footer and on the opening screen (`PROMISE` in
+  `src/content/site.js`). The footer year is 2027.
+- Client logos: Grain-Graze Agricultural & Consultancy takes the place of AeroFocus.
+- Phones: tighter spacing, one line per promise in the headline, the copper mark above the words
+  instead of behind them, no text under 12px, every button and link at least 44px tall.
+- Images are WebP at the size they are shown: 1.4 MB → 0.35 MB in the site, 1.28 MB → 0.15 MB for a phone.
+- Phones run lighter effects: no blurred glass, still film grain, fewer hero strokes, and the services
+  drawing rests while it is out of sight.
+- Code: one style file per section in place of `site.css`; shared section heading, button, icon button and
+  sliding band; the services animation split into a timeline, a stage and its scenes.
+
+### Fixed
+- "60%" and the rows beside it were cut off at the right edge on phones.
+- The client logos kept sliding for visitors who ask for less motion.
+- The hero and thesis jumped as a phone's address bar slid away.
+
+### Removed
+- Leftover design-tool labels, unused band and icon-button styles, and a Python cache file from the repo.
+
+## 2.1.0 — 2026-12-24 · Light mode, services section, Growth as a Service (branch `main-copy`)
+
+### New
+- Light and dark mode. Dark is the default; a switch sits in the top bar, the menu and the
+  footer, and the visitor's choice is remembered. The booking calendar follows it.
+- "Services" section in place of "Our AI Products": a scroll sequence in which everyday
+  workarounds (WhatsApp quotes, month-end in Excel, repeated records, paper approvals) drop
+  into three results: Sell more, Run leaner, Stay in control. One AI service replaces the three
+  product names. Its wording is a draft until the owner picks from the copy options.
+- That section is animated throughout: headings arrive word by word, the four problems are small
+  looping scenes (a phone chat, a month-end spreadsheet, a customer typed three times, an approval
+  stuck on a desk), and the layers, icons and light keep moving. Lighter on phones. Devices that ask
+  for less motion get a still version with a "Play the animation" button; the choice is remembered.
+- AI and automation plays on the same three layers. A line of light drops through the stack, then the
+  four problems come back out solved: the quote is sent and logged, the customer is typed once, month-end
+  fills itself, the approval goes through. Three rows (Answers, Sorts, Processes) light up with them.
+- Browser test checks the theme switch, that the choice is kept, and the page with reduced motion.
+
+### Changed
+- "Outcome as a Service" → "Growth as a Service" everywhere; the footer adds "It's 2027: Digital
+  Transformation is no longer optional".
+- Address: Unit F2, Akoya Residences by Haimbridge, Off Ahmed Gambo Saleh Crescent, Kado, Abuja
+  (contact section and footer). The hero's coordinates now point to Abuja, not Kaduna.
+- Menu: Products → Services. Old `#products` links still land on the section.
+
+### Fixed
+- The top bar's blurred background never showed, and pushed the logo to the right. It now
+  covers the content that scrolls under it, and the logo sits at the left edge.
+
+### Removed
+- The products reel, its styles, and the names Laive Engage, Laive Assist, Laive Automation Suite.
+
 ## 2.0.0 — 2026-12-12 · QA, clean-up and refactor (branch `main-copy`)
 
 ### Changed

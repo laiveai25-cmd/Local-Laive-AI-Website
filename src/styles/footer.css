@@ -1,0 +1,53 @@
+/* Footer (layout/Footer.jsx). */
+
+.ig-badge {
+  width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto;
+  color: var(--accent-text);
+  transform: scale(1) rotate(0deg);
+  transition: transform 0.45s var(--ease-out), color 0.45s var(--ease-out);
+}
+.ig-badge-link:hover .ig-badge { transform: scale(1.14) rotate(14deg); color: var(--accent-hover); }
+.ig-badge-link:hover span:last-child { color: var(--accent-text); }
+.ig-badge-link span:last-child { transition: color 0.3s; }
+.foot-word-wrap { overflow: hidden; padding: clamp(30px, 5vw, 70px) 0 0; }
+.foot-word {
+  display: block; text-align: center; user-select: none;
+  font-family: var(--font-display); font-size: clamp(58px, 12.6vw, 212px); line-height: 1;
+  letter-spacing: 0.015em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(232,179,23,0.3);
+  background: var(--grad-gold-text) no-repeat 0 100%; background-size: 100% 0%;
+  -webkit-background-clip: text; background-clip: text;
+  transition: background-size 0.8s var(--ease-out);
+}
+.foot-word:hover { background-size: 100% 100%; }
+
+.foot { border-top: 1px solid var(--border); overflow: hidden; }
+.foot-top { padding-top: clamp(40px, 6vh, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; }
+.foot-brand { display: flex; flex-direction: column; gap: 16px; max-width: 360px; }
+.foot-logo { display: flex; align-items: center; gap: 12px; }
+.foot-brand p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--text-muted); }
+.foot-brand .foot-tag { font-size: 13px; line-height: 1.6; }
+.foot-tag b { display: block; font-size: 17px; font-weight: 600; color: var(--text-strong); }
+.ig-badge-link { display: inline-flex; align-items: center; gap: 12px; width: fit-content; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--gold-text); }
+.foot-cols { display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 100px); }
+.foot-col { display: flex; flex-direction: column; gap: 12px; }
+.foot-col h3 { margin: 0; font-family: var(--font-mono); font-weight: 400; font-size: 10.5px; letter-spacing: 0.22em; color: var(--text-subtle); }
+.foot-col .navlink { font-family: var(--font-body); font-size: 14px; letter-spacing: 0; width: fit-content; }
+.foot-col > span { font-size: 14px; color: var(--text-muted); }
+.foot-col > .foot-addr { font-size: 13px; line-height: 1.6; color: var(--text-subtle); max-width: 250px; }
+.foot-end {
+  margin-top: clamp(26px, 4vh, 44px); padding-top: 20px; padding-bottom: 24px; border-top: 1px solid rgba(var(--tint),0.06);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-subtle);
+}
+
+/* room at the end for the bar at the bottom */
+@media (max-width: 940px) {
+  .foot { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .foot-cols { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; width: 100%; }
+  .foot-col { gap: 0; }
+  .foot-col h3 { font-size: 12px; margin-bottom: 6px; }
+  .foot-col .navlink, .foot-col > span:not(.foot-addr) a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ig-badge-link { min-height: 44px; }
+  .foot-end { align-items: center; font-size: 12px; letter-spacing: 0.08em; }
+}

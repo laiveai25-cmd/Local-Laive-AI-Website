@@ -5,7 +5,10 @@
 export const SETTINGS = {
   motion: true,     // false = all animation off (same as the old "Motion" toggle)
   speed: 1,         // animation speed multiplier
-  particles: 5,     // hero particle density, 1–10
+  particles: 5,     // gold particles behind the hero: density, 1–10
+  field: {          // the same particles below the hero, as a share of the hero's
+    strength: 0.375, strengthInServices: 0.1875, amount: 0.5, speed: 0.6, pointer: 0.4,
+  },
   cursor: true,     // custom gold cursor on desktop
   grain: true,      // film-grain overlay
   glass: 8,         // liquid-glass intensity, 1–10
@@ -14,8 +17,19 @@ export const SETTINGS = {
 /** Motion multiplier used everywhere: 0 means "no motion". */
 export const MOTION = SETTINGS.motion ? SETTINGS.speed : 0;
 
-export const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** True when animated demos should show their final state instead of playing. */
-export const motionStill = () => MOTION === 0 || prefersReducedMotion();
+/** Phones and tablets: the layout with the bottom bar (the CSS breakpoint of the same size).
+    Effects that cost battery run lighter there. */
+export const onPhone = () => window.matchMedia('(max-width: 940px)').matches;
+
+/* A visitor whose device asks for less motion can still press "Play the animation" in the
+   services section. That choice is remembered; it covers that section only. */
+const PLAY_KEY = 'laive-play';
+let playing = false;
+try { playing = localStorage.getItem(PLAY_KEY) === '1'; } catch (e) { /* private mode */ }
+export const playChosen = () => playing;
+export function choosePlay(on) {
+  playing = on;
+  try { localStorage.setItem(PLAY_KEY, on ? '1' : '0'); } catch (e) { /* lasts for this visit */ }
+}

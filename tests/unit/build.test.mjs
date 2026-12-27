@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { PAGES, SITE_URL } from '../../pages.config.mjs';
+import { AI_SERVICE, CLIENTS, PARTNERS, SERVICES, clientLogo, partnerLogo } from '../../src/content/home.js';
 
 let out;
 const file = (p) => path.join(out, p);
@@ -40,6 +41,17 @@ test('home page has the SEO and social-preview tags', () => {
   ]) assert.ok(html.includes(needle), `missing: ${needle}`);
 });
 
+test('the page text is in the HTML before any script runs', () => {
+  const body = text('index.html').split('<div id="root">')[1];
+  const words = body.replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
+  assert.equal((body.match(/<h1/g) || []).length, 1, 'exactly one main headline');
+  for (const s of [...SERVICES, AI_SERVICE]) {
+    assert.ok(words.includes(s.title), `missing: ${s.title}`);
+    for (const [, name] of s.services) assert.ok(words.includes(name), `missing: ${name}`);
+  }
+  assert.ok(text('index.html').includes('<noscript>'), 'visitors without scripts see the text');
+});
+
 test('nothing from the old Claude Design export is published', () => {
   const js = PAGES.map((p) => text(pageFile(p.url))).join('');
   for (const banned of ['unpkg.com', 'text/babel', '_ds_bundle', 'brand-fallback', 'ui_kits', 'LaiveAIDesignSystem', '__edit_mode', 'TweaksPanel']) {
@@ -58,9 +70,9 @@ test('every local image or file the site references is published', () => {
   const bundles = execFileSync('find', [out, '-type', 'f', '(', '-name', '*.html', '-o', '-name', '*.js', '-o', '-name', '*.css', ')']).toString().trim().split('\n');
   const refs = new Set();
   for (const b of bundles) {
-    for (const m of readFileSync(b, 'utf8').matchAll(/["'(`](\/(?:assets|_build)\/[\w./-]+\.(?:png|jpg|svg|webp|css|js))/g)) refs.add(m[1]);
+    for (const m of readFileSync(b, 'utf8').matchAll(/["'(`\s](\/(?:assets|_build)\/[\w./-]+\.(?:png|jpg|svg|webp|css|js))/g)) refs.add(m[1]);
   }
-  for (const r of ['/assets/clients/aerofocus.png', '/assets/partners/zoho.png']) refs.add(r); // built from `${slug}` templates
+  for (const r of [...CLIENTS.map(([s]) => clientLogo(s)), ...PARTNERS.map((p) => partnerLogo(p.slug))]) refs.add(r);
   assert.ok(refs.size > 5, 'expected to find asset references');
   for (const r of refs) assert.ok(existsSync(file(r)), `referenced but not published: ${r}`);
 });
@@ -84,8 +96,10 @@ test('page weight stays small (budget)', () => {
   };
   const js = sizeOf(/src="(\/_build\/[^"]+\.js)"/);
   const css = sizeOf(/href="(\/_build\/[^"]+\.css)"/);
-  assert.ok(js < 350 * 1024, `JavaScript is ${(js / 1024).toFixed(0)} KB (budget 350 KB)`);
-  assert.ok(css < 60 * 1024, `CSS is ${(css / 1024).toFixed(0)} KB (budget 60 KB)`);
+  assert.ok(js < 300 * 1024, `JavaScript is ${(js / 1024).toFixed(0)} KB (budget 300 KB)`);
+  assert.ok(css < 75 * 1024, `CSS is ${(css / 1024).toFixed(0)} KB (budget 75 KB)`);
+  const html = Buffer.byteLength(text('index.html'));
+  assert.ok(html < 100 * 1024, `HTML is ${(html / 1024).toFixed(0)} KB (budget 100 KB)`);
 });
 
 test('Vercel config builds into dist/ and redirects the old address', () => {

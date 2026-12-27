@@ -75,6 +75,22 @@
   --accent-soft:     rgba(232,179,23,0.12);
   --accent-soft-2:   rgba(232,179,23,0.20);
 
+  /* ---- Theme hooks: what differs between dark and light (light values: styles/theme-light.css) ---- */
+  --page:            var(--ink-950); /* page background */
+  --tint:            255,255,255;    /* hairlines and faint fills, as rgba(var(--tint), a) */
+  --fg:              243,238,228;    /* outlined words and diagram lines, as rgba(var(--fg), a) */
+  --scrim:           7,6,5;          /* nav bar and menu backdrop */
+  --veil:            7,6,5;          /* behind the booking window */
+  --bad:             229,83,61;      /* rework loops in the workflow diagram */
+  --bad-text:        #E88A79;
+  --dim:             var(--ink-600); /* words not yet lit, idle markers */
+  --dim-2:           var(--ink-500);
+  --thumb:           var(--ink-700); /* scrollbar */
+  --accent-text:     var(--accent);  /* gold as small text */
+  --gold-text:       var(--gold-100);
+  --gold-text-2:     var(--gold-200);
+  --stroke-gold:     rgba(232,179,23,0.6);
+
   --border:          rgba(232,179,23,0.14);
   --border-soft:     rgba(255,255,255,0.07);
   --border-strong:   rgba(232,179,23,0.32);

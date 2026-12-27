@@ -1,0 +1,21 @@
+/* A grid of cards that becomes a row to swipe on phones and tablets: partners and testimonials.
+   The next card always peeks in from the right. The hint under it is components/SwipeHint.jsx. */
+
+.swipe-hint { display: none; }
+
+@media (max-width: 940px) {
+  .swipe-row.swipe-row {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * clamp(22px, 4.5vw, 64px)); padding: 6px clamp(22px, 4.5vw, 64px) 18px;
+    scroll-padding: 0 clamp(22px, 4.5vw, 64px);
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { flex: 0 0 min(80vw, 350px); height: auto; scroll-snap-align: start; }
+  .swipe-row > .fv { opacity: 1; transform: none; filter: none; }   /* no fade: it would hide the card peeking in */
+  .swipe-hint {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-subtle);
+  }
+  .swipe-hint::before, .swipe-hint::after { content: ''; width: 44px; height: 1px; background: linear-gradient(90deg, rgba(232,179,23,0.5), transparent); }
+  .swipe-hint::before { transform: scaleX(-1); }
+}

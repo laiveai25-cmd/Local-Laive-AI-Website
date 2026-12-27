@@ -3,17 +3,24 @@
 
 /** Main navigation: [label, link]. Links point at section ids on the home page. */
 export const NAV_LINKS = [
-  ['Products', '#products'], ['Why Laive', '#why'], ['Numbers', '#numbers'],
+  ['Services', '#services'], ['Why Laive AI', '#why'], ['Numbers', '#numbers'],
   ['Process', '#process'], ['Partners', '#partners'], ['Contact', '#contact'],
 ];
 
 export const CONTACT = {
   phone: '07064397303',
+  tel: '+2347064397303',        // the same number, as phones dial it from anywhere
   mail: 'info@laiveai.com',
-  addr: 'Abuja, Nigeria',
-  footerAddress: 'F2 Akoya Residences, Kado, Abuja, Nigeria',
+  addr: 'Unit F2, Akoya Residences by Haimbridge, Off Ahmed Gambo Saleh Crescent, Kado, Abuja',
   instagram: { url: 'https://www.instagram.com/laiveai/', handle: '@laiveai' },
 };
+
+/** The brand line and its companion: footer, hero, page descriptions. */
+export const TAGLINE = 'Growth as a Service';
+export const TAGLINE_NOTE = 'It\'s 2027: Digital Transformation is no longer optional';
+
+/** Who it is for, in one line: footer and opening screen. */
+export const PROMISE = 'Built for Leaders: Powered by AI, Driven by Data';
 
 /** Cal.com booking (event type "discovery-session"). */
 export const BOOKING = {
@@ -23,9 +30,9 @@ export const BOOKING = {
   brand: '#E8B317',
 };
 
-/** Brand image files, served from /public. */
+/** Brand image files, served from /public. ratio = width ÷ height. */
 export const BRAND_ASSETS = {
-  mark: '/assets/brand/mark-gold.png',
-  wordmark: '/assets/brand/wordmark-gold.png',
-  heroMark: '/assets/brand/mark-3d-hero.png',
+  mark: { src: '/assets/brand/mark-gold.webp', ratio: 900 / 650 },
+  wordmark: { src: '/assets/brand/wordmark-gold.webp', ratio: 1600 / 297 },
+  hero: { src: '/assets/brand/mark-3d-hero.webp', srcSet: '/assets/brand/mark-3d-hero-small.webp 720w, /assets/brand/mark-3d-hero.webp 1240w' },
 };

@@ -4,11 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Laive AI — More revenue. Less time. Fewer errors.</title>
-<meta name="description" content="Laive AI is an AI-native IT advisory and implementation firm. Bespoke AI agents and automations that plug into your real operations — Outcome as a Service." />
+<meta name="description" content="Laive AI is an AI-native IT advisory and implementation firm. Bespoke AI agents and automations that plug into your real operations — Growth as a Service." />
 <link rel="canonical" href="https://laiveai.com/" />
 <meta name="theme-color" content="#070605" />
+<script>
+  /* Theme before first paint: dark unless this visitor chose light (src/lib/theme.js). */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('laive-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#FBF8F1';
+  })();
+</script>
 <meta property="og:title" content="Laive AI — More revenue. Less time. Fewer errors." />
-<meta property="og:description" content="Bespoke AI agents and automations that plug into your real operations — Outcome as a Service." />
+<meta property="og:description" content="Bespoke AI agents and automations that plug into your real operations — Growth as a Service." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://laiveai.com/" />
 <meta property="og:site_name" content="Laive AI" />
@@ -18,16 +27,15 @@
 <meta property="og:image:alt" content="Laive AI — More revenue. Less time. Fewer errors." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Laive AI — More revenue. Less time. Fewer errors." />
-<meta name="twitter:description" content="Bespoke AI agents and automations that plug into your real operations — Outcome as a Service." />
+<meta name="twitter:description" content="Bespoke AI agents and automations that plug into your real operations — Growth as a Service." />
 <meta name="twitter:image" content="https://laiveai.com/og-image.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
-<link rel="preload" as="image" href="/assets/brand/mark-gold.png" />
-<link rel="preload" as="image" href="/assets/brand/mark-3d-hero.png" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" />
 <!-- build:css -->
+<noscript><style>.pre { display: none; } .fv, .hero-fadein, .hero-mark-enter, .ht-w { opacity: 1 !important; transform: none !important; filter: none !important; }</style></noscript>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -35,6 +43,6 @@
 <!-- build:js -->
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><!-- build:page --></div>
 </body>
 </html>

@@ -1,0 +1,22 @@
+/* The button (components/Button.jsx): gold with pressable depth, glass, or outline. */
+
+.laive-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: auto;
+  font-family: var(--font-heading); font-weight: 600; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+  border: 1px solid transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background var(--dur-base);
+}
+.laive-btn:active { transform: translateY(1px); }
+
+.btn-sm { padding: 9px 16px; gap: 8px; font-size: 13px; border-radius: var(--radius-sm); }
+.btn-md { padding: 13px 24px; gap: 10px; font-size: 15px; border-radius: var(--radius-md); }
+.btn-lg { padding: 17px 34px; gap: 12px; font-size: 17px; border-radius: var(--radius-md); }
+
+.btn-primary { color: var(--text-on-gold); background: var(--grad-gold); border-color: rgba(255,255,255,0.18); box-shadow: var(--shadow-3d-gold); }
+.btn-glass {
+  color: var(--text); background: var(--glass-bg-2); border-color: var(--glass-border); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+}
+.btn-outline { color: var(--accent-text); background: transparent; border-color: var(--border-strong); }
+
+@media (max-width: 940px) { .btn-glass { -webkit-backdrop-filter: none; backdrop-filter: none; } }

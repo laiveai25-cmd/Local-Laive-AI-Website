@@ -1,8 +1,39 @@
 /* All site styles, in cascade order. The build bundles these into one file.
+   One file per part of the page; each holds its own phone rules, at the end.
+   Breakpoints: 940px (phones and tablets: bottom bar, one column), 620px (phones).
    Fonts (Michroma, Sora, Space Mono) are linked from each page's <head>. */
 @import './tokens/colors.css';
 @import './tokens/typography.css';
 @import './tokens/spacing.css';
 @import './tokens/effects.css';
 @import './tokens/utilities.css';
-@import './site.css';
+
+/* shared */
+@import './base.css';
+@import './glass.css';
+@import './button.css';
+@import './theme-switch.css';
+@import './sections.css';
+@import './swipe-row.css';
+@import './effects.css';
+
+/* the page, top to bottom */
+@import './nav.css';
+@import './hero.css';
+@import './ticker.css';
+@import './services.css';
+@import './services-scenes.css';
+@import './why.css';
+@import './numbers.css';
+@import './process.css';
+@import './clients.css';
+@import './partners.css';
+@import './quote.css';
+@import './testimonials.css';
+@import './contact.css';
+@import './footer.css';
+@import './booking.css';
+
+/* last, so they win */
+@import './motion-off.css';
+@import './theme-light.css';
