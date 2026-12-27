@@ -41,6 +41,9 @@
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-subtle);
 }
 
+/* the light/dark switch stands clear of the back-to-the-top button in the corner */
+@media (min-width: 560px) and (max-width: 1560px) { .foot-end > :last-child { margin-right: 44px; } }
+
 /* room at the end for the bar at the bottom */
 @media (max-width: 940px) {
   .foot { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }

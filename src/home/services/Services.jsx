@@ -59,13 +59,12 @@ function Copy({ c, job }) {
   );
 }
 
-/** For visitors who want to move on: past the section, or back to the start. There while it is pinned. */
+/** For visitors who want to move on: past the section. There while it is pinned. */
 function Moves({ shown }) {
   return (
     <div className={'svc-moves' + (shown ? ' on' : '')} inert={!shown}>
       <div className="fs-wrap">
         <SectionLink to="#why" className="svc-skip" aria-label={SERVICES_MOVES.skipLong}>{SERVICES_MOVES.skip}<Icon name="arrow-down" size={14} /></SectionLink>
-        <SectionLink to="#top" className="icon-btn svc-up" aria-label={SERVICES_MOVES.top} title={SERVICES_MOVES.top}><Icon name="arrow-up" size={17} /></SectionLink>
       </div>
     </div>
   );

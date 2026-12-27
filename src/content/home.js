@@ -18,7 +18,7 @@ export const HERO = {
    from the copy options document. `services` are [icon, name, one line].
    `tag` is the small gold line above a title, shown as typed; without one it is the name in capitals. ---- */
 export const SERVICES_LABEL = 'What we do';
-export const SERVICES_MOVES = { skip: 'Skip', skipLong: 'Skip to Why Laive AI', top: 'Back to the top' };
+export const SERVICES_MOVES = { skip: 'Skip', skipLong: 'Skip to Why Laive AI' };
 export const SERVICES_INTRO = {
   tag: 'WE FIX',
   title: 'The stale way of working.',

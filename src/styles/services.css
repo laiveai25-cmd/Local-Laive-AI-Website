@@ -9,7 +9,7 @@
 .svc-sticky::before { content: ''; position: absolute; inset: 0; background-image: var(--grad-halo); opacity: 0.45; pointer-events: none; }
 .svc-top-row { position: relative; z-index: 2; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 
-.svc-chapters { display: flex; gap: clamp(16px, 2vw, 30px); margin-right: 138px; }
+.svc-chapters { display: flex; gap: clamp(16px, 2vw, 30px); margin-right: 84px; }
 .svc-ch {
   background: none; border: 0; padding: 12px 0; cursor: pointer; text-align: left;
   font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--text-muted);
@@ -20,14 +20,13 @@
 .svc-ch > i { display: block; height: 2px; margin-top: 9px; background: rgba(var(--tint),0.14); overflow: hidden; }
 .svc-ch > i > i { display: block; height: 100%; background: var(--grad-gold); transform: scaleX(0); transform-origin: 0 50%; }
 
-/* Skip and Back to the top: at the end of the row of names; on phones in the top bar, beside the light/dark switch */
+/* Skip: at the end of the row of names; on phones in the top bar, beside the light/dark switch */
 .svc-moves { position: sticky; top: 0; z-index: 211; height: 0; opacity: 0; transition: opacity 0.3s var(--ease-out); pointer-events: none; }
 .svc-moves.on { opacity: 1; }
 .svc-moves .fs-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 6px; box-sizing: border-box; padding-top: calc(var(--svc-head) + 2px); }
 .svc-moves.on a { pointer-events: auto; }
 .svc-skip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--text-muted); transition: color 0.3s; }
 .svc-skip:hover { color: var(--text-strong); }
-.svc-up { text-decoration: none; }
 
 .svc-grid { position: relative; z-index: 1; flex: 1; min-height: 0; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 0.94fr 1.06fr; grid-template-rows: minmax(0, 1fr); gap: clamp(28px, 4vw, 70px); align-items: center; }
 .svc-copy { position: relative; height: 100%; }

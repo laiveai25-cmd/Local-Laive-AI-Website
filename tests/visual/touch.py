@@ -2,7 +2,7 @@
   * a hard flick plays exactly one stop (STOPS in stage-map.js) and rests, both ways, in from above and
     below, and out at either end;
   * gentle swipes move it along without stopping at the chapters;
-  * taps still work, Skip and Back to the top are there while the section is pinned and lead where they say;
+  * taps still work; Skip (while the section is pinned) and Back to the top lead where they say;
   * one click of the mouse wheel moves the animation by the same small step everywhere.
 
 Usage: python3 touch.py <site-dir>
@@ -113,7 +113,7 @@ def phone(browser, base, name, w, h, calm=False):
     page.locator('.svc-ch').nth(1).tap()
     page.wait_for_timeout(2500)
     rests('a tap on a chapter name', T['run'] + 62)
-    small = page.evaluate("[...document.querySelectorAll('.svc-moves a')].filter((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) < 43.5 || r.right > innerWidth; }).length")
+    small = page.evaluate("[...document.querySelectorAll('.svc-moves a, .to-top')].filter((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) < 43.5 || r.right > innerWidth; }).length")
     if small: bad.append('Skip or Back to the top is too small for a thumb')
     page.locator('.svc-skip').tap()
     page.wait_for_timeout(2500)
@@ -124,9 +124,13 @@ def phone(browser, base, name, w, h, calm=False):
     page.locator('.svc-skip').tap()                            # while a chapter plays
     page.wait_for_timeout(2500)
     if at() < T['end']: bad.append('Skip does not work while a chapter plays')
+    page.evaluate("window.scrollTo({ top: 1e7, behavior: 'instant' })")
+    page.wait_for_timeout(900)
+    if page.evaluate("(() => { const a = document.querySelector('.to-top').getBoundingClientRect(); return [...document.querySelectorAll('.foot a, .foot button')].some((e) => { const b = e.getBoundingClientRect(); return b.width && b.left < a.right && a.left < b.right && b.top < a.bottom && a.top < b.bottom; }); })()"): bad.append('Back to the top covers a link in the footer')
     put(200)
-    page.locator('.svc-up').tap()
+    page.locator('.to-top').tap()
     page.wait_for_timeout(3000)
+    if not page.evaluate("document.querySelector('.to-top').inert"): bad.append('Back to the top stays on the first screen')
     if page.evaluate('scrollY') > 1: bad.append(f"Back to the top stops at {page.evaluate('scrollY')}")
     ctx.close()
     return [f'{name}: {b}' for b in bad]

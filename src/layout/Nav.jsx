@@ -1,4 +1,4 @@
-/* Top bar, full-screen menu and, on phones and tablets, the bar at the bottom.
+/* Top bar, full-screen menu, the back-to-the-top button and, on phones and tablets, the bar at the bottom.
    Phones: the top bar keeps the logo and the light/dark switch; the menu, the section you
    are in and "Book a demo" sit in the bottom bar, within reach of a thumb. */
 import { Magnetic, Scramble } from '../components/effects.jsx';
@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon.jsx';
 import { IconButton } from '../components/IconButton.jsx';
 import { Logo } from '../components/Logo.jsx';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
-import { BOOKING, CONTACT, NAV_LINKS } from '../content/site.js';
+import { BOOKING, CONTACT, NAV_LINKS, TO_TOP } from '../content/site.js';
 import { useActiveSection, useOverlay } from '../lib/hooks.js';
 import { useScrolledPast } from '../lib/scroll.js';
 import { BookButton, useBookLink } from './BookLink.jsx';
@@ -53,6 +53,12 @@ export function Menu({ open, onClose }) {
       </div>
     </div>
   );
+}
+
+/** Bottom right corner, once the first screen has gone by; on phones above the bottom bar. */
+export function ToTop() {
+  const past = useScrolledPast(() => window.innerHeight * 0.9);
+  return <a href="#top" className={'icon-btn to-top' + (past ? ' on' : '')} aria-label={TO_TOP} title={TO_TOP} inert={!past}><Icon name="arrow-up" size={18} /></a>;
 }
 
 /** The bar at the bottom of phones and tablets (shown by CSS up to 940px). On the first screen,

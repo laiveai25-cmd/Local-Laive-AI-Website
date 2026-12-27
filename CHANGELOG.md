@@ -9,8 +9,9 @@
   control, Automate with AI). A gentle swipe moves through all of them without stopping.
 
 ### New
-- "Skip" (to Why Laive AI) and a round "Back to the top" button while the services section is on screen: after the
-  chapter names on laptops, beside the light/dark switch on phones.
+- "Skip" (to Why Laive AI) while the services section is on screen: after the chapter names on laptops, beside the
+  light/dark switch on phones.
+- A round "Back to the top" button in the bottom right corner of every page, once the first screen has gone by.
 - `tests/visual/touch.py`: flicks, gentle swipes, taps and the mouse wheel, with real touch events.
 
 ## 3.1.0 — 2026-12-27 · Everything plays by itself

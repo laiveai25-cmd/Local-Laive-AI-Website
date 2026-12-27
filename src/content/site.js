@@ -26,6 +26,9 @@ export const TAGLINE_NOTE = `It's ${YEAR}: Digital Transformation is no longer o
 /** Who it is for, in one line: footer. */
 export const PROMISE = 'Built for Leaders: Powered by AI, Driven by Data';
 
+/** The round button in the bottom right corner, on every page. */
+export const TO_TOP = 'Back to the top';
+
 /** Cal.com booking (event type "discovery-session"). label: every booking button. */
 export const BOOKING = {
   label: 'Book a demo',
