@@ -59,7 +59,7 @@ explain steps click by click, and change the live site only through GitHub.
 | Tests | `tests/` (`npm test`; `VISUAL=1 npm test` adds behaviour, speed and screenshots) |
 
 ## Open items (27 Dec 2026)
-- Not yet on GitHub or live: versions 2.1.0 to 3.0.0 wait for the owner's "push it" (then `main-copy`; he merges).
+- Versions 2.1.0 to 3.0.0 went to `main-copy` on 27 Dec. Not live until the owner merges into `main`.
 - Services wording is a draft until the owner picks from the copy options document.
 - The site offers a 30-minute demo, some brand files a 20-minute session. Owner to choose one.
 - Check in Vercel that Web Analytics is switched on: the page now loads the script Vercel serves itself.
