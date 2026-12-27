@@ -41,10 +41,11 @@ def windows(page, vname):
     bad = []
     focus = "document.activeElement.getAttribute('aria-label') || document.activeElement.textContent"
     todo = [('booking', '.hero .laive-btn >> nth=0', 'Close')] + ([('menu', '.dock-menu', 'Close menu')] if vname == 'phone' else [])
+    asleep = "[...document.querySelectorAll('[data-motion] > [inert]')].map((e) => e.className).join()"      # Back to the top is, on the first screen
     for name, opener, first in todo:
         button = page.locator(opener)
         button.focus()
-        before = page.evaluate(focus)
+        before, resting = page.evaluate(focus), page.evaluate(asleep)
         page.keyboard.press('Enter')
         page.wait_for_timeout(600)
         if page.locator('[role=dialog]').count() != 1:
@@ -65,7 +66,7 @@ def windows(page, vname):
         page.wait_for_timeout(300)
         if page.locator('[role=dialog]').count(): bad.append(f'{name}: Escape does not close it')
         if page.evaluate(focus) != before: bad.append(f'{name}: focus is not handed back')
-        if page.evaluate("document.querySelectorAll('[data-motion] > [inert]').length"): bad.append(f'{name}: the page stays asleep after closing')
+        if page.evaluate(asleep) != resting: bad.append(f'{name}: the page stays asleep after closing')
     return bad
 
 
