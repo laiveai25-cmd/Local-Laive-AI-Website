@@ -12,6 +12,7 @@
   text-transform: uppercase; color: var(--text-strong);
 }
 .ht-line { display: block; overflow: hidden; padding: 0.06em 0; margin: -0.03em 0; }
+.hero .ht-line { overflow: visible; }   /* the stand-in font has taller capitals */
 .ht-w { display: inline-block; }
 .txt-stroke-gold { color: transparent; -webkit-text-stroke: 1.5px var(--stroke-gold); }
 

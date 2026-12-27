@@ -9,6 +9,6 @@
 @font-face { font-family: 'Sora'; src: url('../fonts/sora.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: 'Space Mono'; src: url('../fonts/space-mono.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
-@font-face { font-family: 'Michroma stand-in'; src: local('Arial'), local('Roboto'), local('Helvetica Neue'); size-adjust: 142.8%; ascent-override: 81%; descent-override: 18.6%; line-gap-override: 0%; }
-@font-face { font-family: 'Sora stand-in'; src: local('Arial'), local('Roboto'), local('Helvetica Neue'); size-adjust: 113%; ascent-override: 85.9%; descent-override: 25.7%; line-gap-override: 0%; }
-@font-face { font-family: 'Space Mono stand-in'; src: local('Arial'), local('Roboto'), local('Helvetica Neue'); size-adjust: 104.1%; ascent-override: 107.6%; descent-override: 34.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Michroma stand-in'; src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'); size-adjust: 142.8%; ascent-override: 81%; descent-override: 18.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Sora stand-in'; src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'); size-adjust: 113%; ascent-override: 85.9%; descent-override: 25.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Mono stand-in'; src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'); size-adjust: 104.1%; ascent-override: 107.6%; descent-override: 34.7%; line-gap-override: 0%; }
