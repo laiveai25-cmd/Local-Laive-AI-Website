@@ -6,6 +6,15 @@
 export const T = { intro: 0, sell: 62, run: 146, control: 230, ai: 314, answers: 366, sorts: 426, processes: 486, all: 544, end: 600 };
 /** The three AI scenes, in the order of the three rows beside them, then all together. */
 export const JOBS = [T.answers, T.sorts, T.processes, T.all];
+/** Where a hard flick on a phone comes to rest, each with its picture complete, and how long the way
+    there from the stop before takes, in milliseconds (chapter-steps.js). */
+export const STOPS = [
+  { at: 10, ms: 900 },                       // We fix
+  { at: T.sell + 62, ms: 2000 },
+  { at: T.run + 62, ms: 2000 },
+  { at: T.control + 62, ms: 2000 },
+  { at: T.end - 12, ms: 6500 },              // Automate with AI: its three scenes, one after the other
+];
 
 /* The block: three plates, one above the other, in a 600 × 620 drawing. */
 export const CX = 300, RX = 178, RY = 94, WALL = 40;      // middle, half-width, half-depth, thickness

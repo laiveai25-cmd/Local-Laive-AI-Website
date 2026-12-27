@@ -68,7 +68,9 @@ public/ ───────────────┘          ├─ assets/
   - `PlateParts.jsx`, `plate-shape.js`: the platforms with their smooth corners, the raised icon blocks and the light core.
   - `LooseScenes.jsx`, `AiScenes.jsx`: the small looping scenes, built from `scene-parts.jsx`. An AI card
     gets the class `run` when it rises, which starts its loop.
-  - How much scrolling it takes: `--svc-pace` in `styles/services.css` (7 screens on laptops, 5 on phones).
+  - How much scrolling it takes: `--svc-pace` in `styles/services.css` (12 screens on laptops, 8 on phones).
+  - `chapter-steps.js`: fingers. A hard flick plays to the next of `STOPS` (`stage-map.js`: where, and how long it takes), a
+    gentle swipe glides. `HARD` is the speed that separates the two. Checked by `tests/visual/touch.py`.
 - **Motion:** everything plays by itself (CLAUDE.md, rule 7). `MOTION` (0 = off) and `prefersReducedMotion()` from
   `lib/settings.js`; CSS uses `var(--mo)`. The calmer versions are in `styles/motion-off.css`.
 
