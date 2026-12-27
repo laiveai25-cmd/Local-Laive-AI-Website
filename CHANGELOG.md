@@ -1,5 +1,56 @@
 # Changelog
 
+## 3.0.0 — 2026-12-27 · Under two seconds, QA and refactor (branch `main-copy`)
+
+### Changed
+- The opening count to 100 is gone. The headline, the line under it and the buttons are there from the first
+  paint; the copper mark, the chips and the gold particles come in around them.
+- Loading, slow 4G phone: headline 4.5 s → 0.9 s, buttons 5.5 s → 0.9 s (`tests/visual/speed.py`).
+- Fonts are served from our own site (36 KB for the two
+  the first screen needs) instead of Google, with stand-ins of the same width until they arrive.
+- The styles of the first screen are written into the page; the services drawing is a file of its own, loaded once
+  the page has settled.
+- "Book a demo" buttons are real links to the booking page, so they work before the script has loaded and without
+  it; the booking window opens as before.
+- All wording moved to `src/content/`; every page shares one frame (`src/layout/PageShell.jsx`) and one HTML
+  template; titles and descriptions are in `pages.config.mjs`. Ready for case studies and a blog.
+- Visitor statistics use the script address Vercel documents today.
+
+### Fixed
+- The page behind the menu and the booking window could still be scrolled.
+- Keyboard users could tab out of the booking window into the page behind, the menu never received the keyboard,
+  and closing either lost their place.
+- After "Play the animation", the gold progress line at the top was wrong (48% shown at 35%) and other
+  scroll-driven parts worked from old positions.
+- Search engines and visitors without scripts read the headline figure as "0%".
+- The picture shown when the site is shared still said "Outcome as a Service".
+- The light/dark button told screen readers the opposite of what it showed in light mode.
+- As "60%" counted up it squeezed the text beside it onto more lines and pushed the page below down by up to 55px.
+- "SCROLL" under the hero stood a little right of centre.
+- Phone numbers in the contact card were 42px tall to tap; now 44px or more.
+- Browsers from before autumn 2022 fell back to an oversized "Response within one business day" line.
+
+### New
+- Skip link for keyboard users, a proper heading for the services section, structured company data for Google,
+  and a `Content-Security-Policy` header with safe basics.
+- Tests: loading speed, windows and focus, no-script view, adding pages, one place for the year, wording in content.
+
+## 2.3.0 — 2026-12-27 · The owner's comments on the preview (branch `main-copy`)
+
+### Changed
+- Hero: "An AI-Native IT Advisory & Implementation Software Firm" in bold, new paragraph, and "Growth as a Service —
+  nothing less." on its own line. Service tab and tag: "Automate with AI". The quote says 2027.
+- Services: the three platforms have smooth "G2" corners; the nine icons are raised 3D blocks; the beam of light
+  became a light core with a soft pulse through all three platforms.
+- Testimonials: Grain-Graze added first, Alxal last; a row that scrolls sideways with a gold scroll bar and a slow drift.
+- Contact: 07064397303 | 09038770939, each its own link; the response line on one line at any width.
+- Light mode: the gold particles below the hero are stronger and deeper.
+- Client logos and the frameworks band slide for everyone; gently where less motion is asked for.
+
+### Fixed
+- The gold mark's bottom point was cut off, also in the browser tab and iPhone icons.
+- A tap on the client logos froze them on phones. Shadows under partner and testimonial cards were cut off.
+
 ## 2.2.0 — 2026-12-24 · Phone view and clean-up (branch `main-copy`)
 
 ### New

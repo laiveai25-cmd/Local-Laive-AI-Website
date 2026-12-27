@@ -47,7 +47,7 @@ export function Hero() {
     const p = ptr.current;
     p.x += (p.tx - p.x) * 0.05;
     p.y += (p.ty - p.y) * 0.05;
-    const bob = Math.sin(((performance.now() - started.current) / 1000) * ((Math.PI * 2) / FLOAT.seconds)) * FLOAT.px;
+    const bob = Math.sin(((performance.now() - started.current) / 1000) * ((Math.PI * 2) / FLOAT.seconds)) * FLOAT.px + 1;
     put(mark.current, 'transform', `translate3d(${+(p.x * 22).toFixed(1)}px, ${+(y * 0.22 + bob + p.y * 16).toFixed(1)}px, 0px)`);
   });
 

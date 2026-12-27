@@ -1,7 +1,10 @@
 /* "The numbers" (home/Numbers.jsx). */
 
 .stats-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
-.stat-mega { font-family: var(--font-display); font-size: clamp(110px, 15vw, 230px); line-height: 0.9; }
+.stat-mega { font-family: var(--font-display); font-size: clamp(110px, 15vw, 230px); line-height: 0.9; position: relative; }
+/* the final figure, unseen, holds the space: the text beside it must not move as the number grows */
+.stat-mega::before { content: attr(data-final); visibility: hidden; }
+.stat-mega > span { position: absolute; left: 0; top: 0; }
 .stat-row { display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgba(var(--tint),0.08); }
 .stat-row .v { font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 38px); color: var(--accent-text); min-width: 108px; }
 

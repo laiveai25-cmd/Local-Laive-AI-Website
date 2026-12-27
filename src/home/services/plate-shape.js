@@ -9,7 +9,7 @@ const round = (v) => +v.toFixed(2);
     curve rather than circle. Worked out on a flat, regular hexagon, then squashed to its depth
     (an even squash keeps the corners smooth).
     Returns SVG paths: `top` face, one-piece `body` below it, and the front `edge` between the two. */
-export function hexShape(halfWidth, halfDepth, thickness, radius, ease = 0.6) {
+function hexShape(halfWidth, halfDepth, thickness, radius, ease = 0.6) {
   const R = halfWidth / Math.cos(Math.PI / 6), squash = halfDepth / R;
   const corners = [[0, -R], [halfWidth, -R / 2], [halfWidth, R / 2], [0, R], [-halfWidth, R / 2], [-halfWidth, -R / 2]];
   const turn = (Math.PI / 6) * ease, half = Math.tan(turn / 2), arm = radius * half;

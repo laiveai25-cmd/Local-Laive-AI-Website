@@ -1,7 +1,7 @@
 /* The button (components/Button.jsx): gold with pressable depth, glass, or outline. */
 
 .laive-btn {
-  display: inline-flex; align-items: center; justify-content: center; width: auto;
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: auto;
   font-family: var(--font-heading); font-weight: 600; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
   border: 1px solid transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background var(--dur-base);

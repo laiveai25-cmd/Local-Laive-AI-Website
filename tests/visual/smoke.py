@@ -5,6 +5,7 @@
   * a menu or booking window that lets the page behind scroll, loses the keyboard, or does not hand
     it back when closed;
   * a page that shows nothing, or no way to book, with scripts switched off;
+  * a section that changes height while the page is being scrolled;
   * a phone layout that runs off the side, has text under 12px or has buttons and links too small
     for a thumb (44px).
 
@@ -92,6 +93,14 @@ def main(site):
             ai = page.evaluate("[document.querySelectorAll('.svc-svg .run').length, document.querySelectorAll('.svc-jobs .hot').length]")
             print(vname, 'AI scenes playing, rows lit', ai)
             if ai != [5, 3]: problems.append(f'{vname}: AI chapter incomplete {ai}')
+            tall = "[...document.querySelectorAll('main > *, .foot')].map((e) => Math.round(e.getBoundingClientRect().height))"
+            before, total = page.evaluate(tall), page.evaluate('document.documentElement.scrollHeight')
+            for y in range(0, total, int(vopts['viewport']['height'] * 0.6)):
+                page.evaluate(f"window.scrollTo({{ top: {y}, behavior: 'instant' }})")
+                page.wait_for_timeout(120)
+                if page.evaluate(tall) != before:
+                    problems.append(f'{vname}: a section changes height while scrolling, near {y}px')
+                    break
             page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
             theme = lambda: page.evaluate("[document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]")
             before = theme()

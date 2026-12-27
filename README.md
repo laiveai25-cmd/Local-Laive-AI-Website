@@ -12,8 +12,9 @@ The Laive AI company website. Hosted on Vercel; every push to GitHub is built an
 | To change… | Edit |
 |---|---|
 | Wording, contact details, client/partner lists, testimonials | `src/content/home.js`, `src/content/site.js` |
-| Page title, description, social preview text | `src/pages/home/index.html` |
+| Page title, description, social preview text | `pages.config.mjs` |
 | Client or partner logos | `public/assets/clients/`, `public/assets/partners/` (and the list in `src/content/home.js`) |
+| The year in "It's 2027…" | `YEAR` in `src/content/site.js` |
 | Motion, particles, cursor, glass | `src/lib/settings.js` |
 
 ## For developers
@@ -21,6 +22,6 @@ The Laive AI company website. Hosted on Vercel; every push to GitHub is built an
 npm install
 npm run build        # → dist/
 npm test             # unit + build checks
-VISUAL=1 npm test    # + screenshot comparison against main-copy (needs Python Playwright + Chrome)
+VISUAL=1 npm test    # + behaviour, loading speed and screenshots against main-copy (needs Python Playwright + Chrome)
 ```
 Structure and how to add pages: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Why things are the way they are: [docs/DECISIONS.md](docs/DECISIONS.md) · History: [CHANGELOG.md](CHANGELOG.md)

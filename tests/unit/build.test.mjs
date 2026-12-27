@@ -151,5 +151,5 @@ test('Vercel config builds into dist/ and redirects the old address', () => {
   assert.equal(v.buildCommand, 'npm run build');
   assert.ok(v.redirects.some((r) => r.source === '/ui_kits/:path*' && r.destination === '/' && r.permanent));
   const all = v.headers.find((h) => h.source === '/(.*)').headers.map((h) => h.key);
-  for (const k of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options']) assert.ok(all.includes(k), k);
+  for (const k of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Content-Security-Policy']) assert.ok(all.includes(k), k);
 });

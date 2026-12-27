@@ -1,5 +1,30 @@
 # Decisions
 
+## 2026-12-27 — No opening screen; everything needed for the first screen in one trip
+**Why:** the owner wants headline and buttons ready in under 2 seconds, also on slow 4G. The count to 100 alone cost 1.8
+seconds on every connection. Asked to choose, he removed it and let the logo come in around the headline.
+**How:** see "How a page loads" in ARCHITECTURE.md. Slow 4G phone: 4.5 s → 0.9 s.
+**Turned down:** shortening the count (still a wait); splitting the start-up of the page into turns with Suspense (measured, no gain);
+replacing React with a smaller library (a new dependency, for a wait nobody notices now).
+
+## 2026-12-27 — Fonts from our own site
+**Why:** Google Fonts meant two more servers before the headline could appear, and sends visitors' addresses to Google.
+**How:** subsets of Google's own files (Latin, Sora 400–800), hinting kept so small text looks the same on Windows. All three
+licences (SIL Open Font License) allow this; they are in `src/fonts/`. To add characters, make new subsets with fonttools.
+
+## 2026-12-27 — "Book a demo" is a link first
+**Why:** a button does nothing until the script has run, about 2 seconds on slow 4G. A link to the booking page works at once,
+and without scripts. The script turns it into the booking window.
+
+## 2026-12-27 — Movement for visitors who ask for less motion: gentler, not off
+**Why:** the owner's device has that setting and he asked, several times, why things stood still. Logos, testimonials and particles
+drift at about half speed there; the services animation waits for its button; nothing jumps or zooms.
+
+## 2026-12-27 — Pages come from a list
+**Why:** case studies and a blog are next. One frame, one HTML template and a list of pages mean a new page is one file and one
+entry. **Turned down:** Next.js or Astro: not needed for a site of this size; look again if articles are to be edited by
+people who don't use GitHub.
+
 ## 2026-12-24 — Light mode as variables, dark by default
 **Why:** Owner's choice: visitors first see the dark site, with a switch. Every colour that was
 fixed for dark is now a variable in `tokens/colors.css` ("Theme hooks") with its old value, and

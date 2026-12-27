@@ -13,7 +13,7 @@ export function Numbers() {
       <div className="fs-wrap stats-grid">
         <FadeIn className="stat-big">
           <SectionLabel>{NUMBERS.label}</SectionLabel>
-          <span className="stat-mega text-3d-copper">{roi}%</span>
+          <span className="stat-mega text-3d-copper" data-final={`${NUMBERS.figure}%`}><span>{roi}%</span></span>
           <span className="stat-cap">{NUMBERS.caption}</span>
         </FadeIn>
         <div>
