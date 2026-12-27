@@ -1,93 +1,72 @@
-/* Top navigation, full-screen menu (mobile) and the mobile quick-action dock. */
-import { useRef, useState } from 'react';
-import { Button } from '../components/Button.jsx';
+/* Top bar, full-screen menu and, on phones and tablets, the bar at the bottom.
+   Phones: the top bar keeps the logo and the light/dark switch; the menu, the section you
+   are in and "Book a demo" sit in the bottom bar, within reach of a thumb. */
 import { Magnetic, Scramble } from '../components/effects.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { IconButton } from '../components/IconButton.jsx';
 import { Logo } from '../components/Logo.jsx';
-import { CONTACT, NAV_LINKS } from '../content/site.js';
+import { ThemeToggle } from '../components/ThemeToggle.jsx';
+import { BOOKING, CONTACT, NAV_LINKS } from '../content/site.js';
 import { useActiveSection, useOverlay } from '../lib/hooks.js';
-import { useScrollFrame } from '../lib/scroll.js';
+import { useScrolledPast } from '../lib/scroll.js';
+import { BookButton, useBookLink } from './BookLink.jsx';
+import { SectionLink } from './SectionLink.jsx';
 
-export function Nav({ onBook, onMenu }) {
-  const [scrolled, setScrolled] = useState(false);
-  const sRef = useRef(false);
-  useScrollFrame((y, v, raw) => {
-    const on = raw > 40;
-    if (on !== sRef.current) { sRef.current = on; setScrolled(on); }
-  });
+export function Nav() {
+  const scrolled = useScrolledPast(() => 40);
   return (
     <header className={'fs-nav' + (scrolled ? ' scrolled' : '')}>
       <div className="fs-nav-bg" aria-hidden="true"></div>
-      <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Logo kind="mark" size={30} />
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: 13, letterSpacing: '0.1em', color: 'var(--text-strong)' }}>LAIVE&nbsp;AI</span>
-      </a>
-      <nav className="nav-links">
+      <SectionLink to="#top" className="nav-brand" aria-label="Laive AI, top of the page"><Logo height={30} alt="" />LAIVE&nbsp;AI</SectionLink>
+      <nav className="nav-links" aria-label="Main">
         {NAV_LINKS.map(([l, h]) => (
-          <a key={l} href={h} className="navlink"><Scramble text={l.toUpperCase()} /></a>
+          <SectionLink key={l} to={h} className="navlink"><Scramble text={l.toUpperCase()} /></SectionLink>
         ))}
       </nav>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <Magnetic strength={0.25}>
-          <Button size="sm" onClick={onBook} iconRight={<Icon name="arrow-right" size={14} />}>Book a demo</Button>
+      <div className="nav-end">
+        <ThemeToggle />
+        <Magnetic strength={0.08} className="nav-book">
+          <BookButton size="sm" iconRight={<Icon name="arrow-right" size={14} />} />
         </Magnetic>
-        <button className="nav-menu-btn" onClick={onMenu} aria-label="Open menu" style={{
-          background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)',
-          borderRadius: 99, width: 44, height: 44, alignItems: 'center', justifyContent: 'center',
-          color: 'var(--text)', cursor: 'pointer',
-        }}>
-          <Icon name="menu" size={17} />
-        </button>
       </div>
     </header>
   );
 }
 
-export function Menu({ open, onClose, onBook }) {
-  useOverlay(open, onClose);
+export function Menu({ open, onClose }) {
+  const box = useOverlay(open, onClose);
   if (!open) return null;
   return (
-    <div className="menu-veil" role="dialog" aria-modal="true" aria-label="Menu">
-      <button onClick={onClose} aria-label="Close menu" style={{
-        position: 'absolute', top: 20, right: 22, width: 44, height: 44, borderRadius: 99,
-        background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
-        display: 'grid', placeItems: 'center', color: 'var(--text)', cursor: 'pointer',
-      }}>
-        <Icon name="x" size={18} />
-      </button>
-      <nav style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="menu-veil" ref={box} role="dialog" aria-modal="true" aria-label="Menu">
+      <IconButton icon="x" size={18} label="Close menu" className="menu-close" onClick={onClose} />
+      <nav aria-label="Main">
         {NAV_LINKS.map(([l, h], i) => (
-          <a key={l} href={h} className="menu-link" style={{ '--d': `${0.06 + i * 0.07}s` }} onClick={onClose}>
-            <span className="idx">0{i + 1}</span>{l}
-          </a>
+          <SectionLink key={l} to={h} className="menu-link" style={{ '--d': `${0.06 + i * 0.07}s` }} onClick={onClose}>
+            <span className="idx" aria-hidden="true">0{i + 1}</span>{l}
+          </SectionLink>
         ))}
       </nav>
-      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center', marginTop: 38 }}>
-        <Button onClick={() => { onClose(); onBook(); }} iconRight={<Icon name="arrow-right" size={15} />}>Book a demo</Button>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.12em', color: 'var(--text-muted)' }}>{CONTACT.mail}</span>
+      <div className="menu-foot">
+        <BookButton iconRight={<Icon name="arrow-right" size={15} />} />
+        <a href={`mailto:${CONTACT.mail}`}>{CONTACT.mail}</a>
+        <ThemeToggle labelled />
       </div>
     </div>
   );
 }
 
-/* Glass quick-bar for phones and tablets (<940px, shown via CSS): menu, live
-   section readout and the booking button. Slides in after half a screen of scroll. */
-export function Dock({ onBook, onMenu }) {
-  const sec = useActiveSection();
-  const [on, setOn] = useState(false);
-  const onRef = useRef(false);
-  useScrollFrame((y, v, raw) => {
-    const show = raw > window.innerHeight * 0.5;
-    if (show !== onRef.current) { onRef.current = show; setOn(show); }
-  });
+/** The bar at the bottom of phones and tablets (shown by CSS up to 940px). On the first screen,
+    which has its own gold button, its booking button stays quiet. */
+export function Dock({ onMenu }) {
+  const { name } = useActiveSection();
+  const book = useBookLink();
+  const past = useScrolledPast(() => window.innerHeight * 0.5);
   return (
-    <nav className={'fs-dock' + (on ? ' on' : '')} aria-label="Quick actions">
-      <button className="dock-btn" onClick={onMenu} aria-label="Open menu"><Icon name="menu" size={16} /></button>
-      <div className="dock-hud" aria-hidden="true">
-        <span className="dock-idx">{String(sec.i).padStart(2, '0')}</span>
-        <span className="dock-name">{sec.name}</span>
-      </div>
-      <button className="dock-cta" onClick={onBook}>Book a demo<Icon name="arrow-up-right" size={14} /></button>
+    <nav className={'fs-dock' + (past ? '' : ' dock-first')} aria-label="Quick actions">
+      <button type="button" className="dock-menu" onClick={onMenu} aria-label="Open menu">
+        <Icon name="menu" size={17} /><span className="dock-name">{past ? name : 'Menu'}</span>
+      </button>
+      <a className="dock-cta" {...book}>{BOOKING.label}<Icon name="arrow-up-right" size={14} /></a>
     </nav>
   );
 }

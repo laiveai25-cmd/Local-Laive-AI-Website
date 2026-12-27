@@ -2,7 +2,7 @@
    scramble, custom cursor, scroll progress line, side HUD and film grain. */
 import { useCallback, useEffect, useRef } from 'react';
 import { useActiveSection, useInView } from '../lib/hooks.js';
-import { clamp01, useScrollFrame } from '../lib/scroll.js';
+import { clamp01, onLayoutChange, useScrollFrame } from '../lib/scroll.js';
 import { prefersReducedMotion } from '../lib/settings.js';
 
 /** Fade + rise into view the first time it scrolls on screen. */
@@ -131,14 +131,7 @@ export function Cursor({ enabled = true }) {
 export function ScrollProgress() {
   const ref = useRef(null);
   const dims = useRef({ max: 1 });
-  useEffect(() => {
-    const re = () => { dims.current.max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); };
-    re();
-    const t = setTimeout(re, 600);
-    window.addEventListener('resize', re);
-    window.addEventListener('load', re);
-    return () => { clearTimeout(t); window.removeEventListener('resize', re); window.removeEventListener('load', re); };
-  }, []);
+  useEffect(() => onLayoutChange(() => { dims.current.max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }), []);
   useScrollFrame((y, v, raw) => {
     if (ref.current) ref.current.style.transform = `scaleX(${clamp01(raw / dims.current.max).toFixed(4)})`;
   });

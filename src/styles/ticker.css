@@ -1,0 +1,17 @@
+/* The big word across the page and the scrolling band (components/Ticker.jsx). */
+
+.word-band {
+  display: flex; justify-content: center; overflow: hidden; padding: clamp(18px, 2.6vw, 30px) 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-family: var(--font-display); font-size: clamp(17px, 2.5vw, 37px); line-height: 1.15;
+  text-transform: uppercase; white-space: nowrap; color: var(--accent-text); user-select: none;
+}
+.tick { overflow: hidden; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.tick-track { display: flex; align-items: center; width: max-content; will-change: transform; }
+.tick-half { display: flex; align-items: center; }
+.tick-item {
+  display: inline-flex; align-items: center; gap: 18px; padding-right: 34px;
+  font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.08em; line-height: 1.15;
+  text-transform: uppercase; white-space: nowrap; color: var(--text-muted); user-select: none;
+}
+.tick-hex { width: 0.32em; height: 0.35em; clip-path: var(--hex-clip); background: var(--accent); opacity: 0.85; flex: 0 0 auto; }

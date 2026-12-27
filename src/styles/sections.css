@@ -1,0 +1,27 @@
+/* What every section shares: its spacing, gold label, heading and the line under it
+   (components/SectionHead.jsx). */
+
+.sec { padding: var(--section-y) 0; scroll-margin-top: 70px; }
+.sec-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px; }
+.sec-head-mid { align-items: center; text-align: center; margin-bottom: 52px; }
+.sec-head-mid .sec-h2 { margin: 0 auto; }
+.sec-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: var(--text-xs); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--accent-text);
+}
+.sec-label .hex-dot { box-shadow: 0 0 10px rgba(232,179,23,0.5); }
+.sec-h2 {
+  margin: 0; font-family: var(--font-heading); font-weight: 800;
+  font-size: clamp(32px, 4.4vw, 58px); letter-spacing: -0.025em; line-height: 1.06;
+  color: var(--text-strong);
+}
+.sec-lead { margin: 0; font-size: 16px; line-height: 1.65; color: var(--text-muted); max-width: 540px; }
+
+@media (max-width: 940px) {
+  .sec { --section-y: clamp(40px, 6vw, 60px); scroll-margin-top: 26px; }
+  .sec-label { letter-spacing: 0.13em; line-height: 1.6; }
+  .sec-head { gap: 13px; margin-bottom: 26px; }
+  .sec-h2 { font-size: clamp(28px, 7.6vw, 44px); line-height: 1.1; }
+  .sec-lead { font-size: 15.5px; }
+}

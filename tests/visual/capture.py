@@ -2,16 +2,18 @@
 
 Two passes per size:
   * reduced motion: the whole page, one screen at a time, top to bottom;
-  * full motion: one shot per section (incl. the pinned product reel), the mobile
+  * full motion: one shot per section (incl. the pinned services scroll), the mobile
     menu and the booking window.
 Run it on two builds and compare the folders with diff.py (compare.sh does both).
 
 Determinism: a frozen, manually advanced clock (timers, rAF, performance.now), a
 seeded Math.random, CSS animations frozen before each shot, and every external
-host stubbed (fonts, analytics, Cal.com). Fonts therefore render as system
-fallbacks; that is expected and identical on both sides.
+host stubbed (analytics, Cal.com). The brand fonts are the site's own files, so the
+screens show the real lettering and real line breaks.
 
 Usage: python3 capture.py <site-dir> <out-dir>
+  SIZES=laptop   only that size (phone, laptop; default both)
+  THEME=light    light mode (default dark)
 Needs: pip install playwright, and Chrome/Chromium (CHROME_PATH to override).
 """
 import datetime as dt
@@ -65,12 +67,12 @@ def serve(root):
 
 def stub_external(route):
     url = route.request.url
+    if url.endswith('.js') and ('vercel-insights' in url or '/_vercel/' in url):      # Vercel adds this file when it hosts the site
+        return route.fulfill(status=200, content_type='application/javascript', body='')
     if url.startswith('http://127.0.0.1'):
         return route.continue_()
-    if 'fonts.googleapis.com' in url:
+    if 'fonts.googleapis.com' in url:       # versions before 27 Dec 2026
         return route.fulfill(status=200, content_type='text/css', body='/* fonts stubbed */')
-    if url.endswith('.js') and ('vercel-insights' in url or '/_vercel/' in url):
-        return route.fulfill(status=200, content_type='application/javascript', body='')
     return route.abort()
 
 
@@ -97,12 +99,12 @@ def section_stops(page):
       const h = (sel) => { const e = document.querySelector(sel); return e ? e.offsetHeight : 0; };
       const vh = innerHeight, stops = [];
       const add = (name, y) => { if (y !== null) stops.push([name, Math.max(0, Math.round(y))]); };
-      const p = top('#products');
-      if (h('#products') > 2 * vh) {           // pinned reel (desktop)
-        const span = h('#products') - vh;
-        [['products-a', 0.02], ['products-b', 0.40], ['products-c', 0.62], ['products-d', 0.95]]
+      const p = top('#services');              // pinned services scroll
+      if (h('#services') > 2 * vh) {
+        const span = h('#services') - vh;
+        [['services-a', 0.0], ['services-b', 0.2], ['services-c', 0.35], ['services-d', 0.5], ['services-e', 0.63], ['services-f', 0.95]]
           .forEach(([n, f]) => add(n, p + span * f));
-      } else { add('products', p); }
+      } else { add('services', p); }
       ['#why', '#numbers', '#process', '#clients', '#partners'].forEach((s) => add(s.slice(1), top(s)));
       const q = document.querySelector('.quote-wrap');
       if (q) add('quote', top('.quote-wrap') + (q.offsetHeight - vh) * 0.55);
@@ -120,7 +122,8 @@ def run(site, out):
     errors = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=chrome_path(), args=['--disable-gpu', '--font-render-hinting=none', '--hide-scrollbars', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--disable-features=Translate,OptimizationHints,MediaRouter'])
-        for vname, vopts in VIEWPORTS.items():
+        sizes = os.environ.get('SIZES', ','.join(VIEWPORTS)).split(',')
+        for vname, vopts in ((k, v) for k, v in VIEWPORTS.items() if k in sizes):
             for motion in ('reduce', 'motion'):
                 ctx = browser.new_context(**vopts, reduced_motion='reduce' if motion == 'reduce' else 'no-preference')
                 page = ctx.new_page()
@@ -129,6 +132,8 @@ def run(site, out):
                 page.on('console', lambda m, errs=errs: errs.append(f'console.{m.type}: {m.text}') if m.type == 'error' else None)
                 page.route('**/*', stub_external)
                 page.add_init_script(SEED_RANDOM)
+                if os.environ.get('THEME') == 'light':
+                    page.add_init_script("localStorage.setItem('laive-theme', 'light')")
                 page.clock.install(time=T0)
                 page.clock.pause_at(T0 + dt.timedelta(seconds=1))
                 page.goto(base + '/', wait_until='load')
@@ -137,7 +142,7 @@ def run(site, out):
                 # images use one fixed scaling method on both sides of a comparison.
                 # The hero particle field's frame count depends on browser timing, so it is
                 # hidden for pixel comparison (smoke.py checks it still draws).
-                page.add_style_tag(content='.hero-canvas { visibility: hidden !important; } img { image-rendering: pixelated !important; }')
+                page.add_style_tag(content='canvas { visibility: hidden !important; } img { image-rendering: pixelated !important; }')
                 settle(page, 2500)
                 tag = f'{vname}-{motion}'
                 if motion == 'reduce':
@@ -158,13 +163,13 @@ def run(site, out):
                     page.evaluate('scrollTo(0, 0)')
                     settle(page, 1500)
                     if vname == 'phone':
-                        page.click('header .nav-menu-btn')
+                        page.locator('header .nav-menu-btn:visible, .dock-menu:visible').first.click()   # before and after the bottom bar took over the menu
                         settle(page, 1500)
                         shot(page, out / f'{tag}-90-menu.png')
                         page.keyboard.press('Escape')
                         settle(page, 800)
                     page.locator('header button:has-text("Book a demo"), header .laive-btn').first.click() if vname == 'laptop' \
-                        else page.click('.hero button:has-text("Book a demo")')
+                        else page.locator('.hero .laive-btn').first.click()
                     settle(page, 4500)          # Cal.com is blocked here -> loader, then fallback after 7 s
                     shot(page, out / f'{tag}-91-booking.png')
                 errors[tag] = errs

@@ -1,0 +1,24 @@
+/* Two calmer versions of the site. */
+
+/* SETTINGS.motion = false: everything at rest, for everyone. */
+
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0.001ms !important;
+}
+[data-motion="off"] .hero-mark-enter, [data-motion="off"] .menu-link { opacity: 1 !important; transform: none !important; }
+[data-motion="off"] .fv { opacity: 1; transform: none; filter: none; }
+[data-motion="off"] .qw .w { color: var(--text-strong); }
+[data-motion="off"] .proc-step { opacity: 1; transform: none; }
+[data-motion="off"] .proc-fill { transform: scaleY(1); }
+
+/* Visitors whose device asks for less motion: everything still plays by itself (the owner's choice), but
+   things fade and light up in place instead of sliding, tilting or blurring. Logos, testimonials and
+   particles drift at about half speed (src/lib/, ParticleField.jsx). */
+@media (prefers-reduced-motion: reduce) {
+  :where(.js) .fv { transform: none; filter: none; }
+  .proc-step { transform: none; }
+  .hero-late, .shown-mark .hero-mark-enter, .fs-dock, .modal-card, .menu-link { animation-name: fade-in; }
+  .menu-link { opacity: 1; transform: none; animation-fill-mode: backwards; }
+  [data-motion="on"] .fs-grain { animation: none; }
+}

@@ -1,0 +1,90 @@
+/* The hero (home/Hero.jsx). Its words and buttons show from the first paint; what comes in after
+   them (.hero-late, the mark) does so in CSS and rests visible, so nothing here needs a script. */
+
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box;   /* svh: steady while a phone's address bar slides away */
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden; padding: 130px 0 120px;
+}
+.hero-h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(24px, 4.32vw, 62.4px); line-height: 1.07; letter-spacing: 0.004em;
+  text-transform: uppercase; color: var(--text-strong);
+}
+.ht-line { display: block; overflow: hidden; padding: 0.06em 0; margin: -0.03em 0; }
+.hero .ht-line { overflow: visible; }   /* the stand-in font has taller capitals */
+.ht-w { display: inline-block; }
+.txt-stroke-gold { color: transparent; -webkit-text-stroke: 1.5px var(--stroke-gold); }
+
+.hero-late { animation: fs-up calc(0.9s / max(var(--mo), 0.001)) var(--ease-out) var(--d, 0s) backwards; }
+
+.hero-mark-pos { position: absolute; right: 3.5%; top: 24%; width: min(42vw, 620px); pointer-events: none; z-index: 0; will-change: transform; }
+/* waits out of sight until its picture has arrived (.shown-mark, set in shell/document.html), then comes in */
+:where(.js:not(.shown-mark)) .hero-mark-enter { opacity: 0; }
+.shown-mark .hero-mark-enter { animation: mark-in calc(1.5s / max(var(--mo), 0.001)) var(--ease-out) backwards; }
+@keyframes mark-in { from { opacity: 0; transform: translate3d(0, 46px, 0) scale(0.9); } }
+.hero-mark-enter img {
+  width: 100%; display: block;
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5));
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.hero-wrap { position: relative; width: 100%; box-sizing: border-box; }
+.hero-copy { max-width: 1040px; display: flex; flex-direction: column; gap: 30px; will-change: transform; }
+/* the line under the headline: sized to end where the headline ends, clear of the copper mark */
+.hero-copy .sec-label { font-size: clamp(12px, 0.97vw, 14px); letter-spacing: 0.095em; font-weight: 700; line-height: 1.6; text-wrap: balance; align-items: flex-start; }
+.hero-copy .sec-label .hex-dot { margin-top: calc(0.8em - 5px); }
+@media (min-width: 941px) and (max-width: 1040px) { .hero-copy .sec-label, .hero-copy .hero-lead { max-width: 480px; } }
+.hero-lead { max-width: 580px; }
+.hero-lead p { margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; color: var(--text-muted); }
+.hero-lead p + p { margin-top: 0.45em; }
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.hero-chips { gap: 10px; }
+.hero-meta {
+  position: absolute; bottom: 26px; font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.2em; color: var(--text-subtle);
+}
+.hero-meta-l { left: clamp(22px, 4.5vw, 64px); } .hero-meta-r { right: clamp(22px, 4.5vw, 64px); }
+.hero-scrollhint { position: absolute; bottom: 22px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.3em; color: var(--text-subtle); }
+.hero-scrollhint .line { width: 1px; height: 42px; background: rgba(232,179,23,0.4); overflow: hidden; position: relative; }
+.hero-scrollhint .line::after {
+  content: ''; position: absolute; left: 0; top: -100%; width: 100%; height: 100%;
+  background: var(--brand-gold-bright);
+  animation: hint-drop calc(1.9s / max(var(--mo), 0.001)) var(--ease-inout) infinite;
+}
+@keyframes hint-drop { 0% { top: -100%; } 60% { top: 100%; } 100% { top: 100%; } }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em;
+  color: var(--text-muted); padding: 10px 16px; border-radius: 99px;
+  border: 1px solid rgba(var(--tint),0.1); background: rgba(var(--tint),0.03);
+}
+.stat-chip b { color: var(--accent-text); font-weight: 400; }
+.stat-chip .hex-dot { opacity: 0.85; }
+
+/* ---- phones and tablets: the mark above the words, not behind them ---- */
+@media (max-width: 940px) {
+  .hero { padding: 86px 0 104px; }
+  .hero-meta, .hero-scrollhint { display: none; }
+  .hero { --mark: min(48vw, 27svh, 320px); }
+  .hero-mark-pos { width: var(--mark); top: 70px; right: 5%; }
+  .hero-wrap { padding-top: calc(var(--mark) * 0.707); }
+  .hero-copy { gap: 20px; }
+  .hero-h1 { font-size: clamp(17.6px, 5.84vw, 48px); letter-spacing: -0.015em; line-height: 1.12; }   /* one line per promise */
+  .hero-h1 .txt-stroke-gold { -webkit-text-stroke-width: 0.9px; }   /* thinner, so the outline stays clear at this size */
+  .hero-copy .sec-label { letter-spacing: 0.04em; }
+  .hero-lead p { font-size: 16px; line-height: 1.6; }
+  .hero-row { gap: 10px; }
+  .hero-row .laive-btn { padding: 15px clamp(13px, 4.3vw, 22px); font-size: clamp(14px, 3.8vw, 16px); }
+  .hero-chips { gap: 8px; }
+  .stat-chip { padding: 8px 13px; letter-spacing: 0.08em; }
+}
+/* a phone on its side: words on the left, the mark on the right */
+@media (max-width: 940px) and (max-height: 500px) {
+  .hero { padding: 66px 0 70px; }
+  .hero-wrap { padding-top: 0; }
+  .hero-copy { max-width: 62%; gap: 14px; }
+  .hero { --mark: 30vw; }
+  .hero-mark-pos { top: 22%; }
+  .hero-h1 { font-size: clamp(19.2px, 3.36vw, 28.8px); }
+}

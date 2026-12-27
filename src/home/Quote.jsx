@@ -27,20 +27,18 @@ export function Quote() {
   });
 
   return (
-    <section className="quote-wrap" ref={wrapRef} data-hud="THE THESIS" data-screen-label="Thesis">
+    <section className="quote-wrap" ref={wrapRef} data-hud={QUOTE.tag}>
       <div className="quote-sticky">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'var(--grad-halo)', opacity: 0.55, pointerEvents: 'none' }} aria-hidden="true"></div>
-        <div className="fs-wrap" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 34 }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.24em', color: 'var(--accent)' }}>THE THESIS</span>
+        <div className="halo" aria-hidden="true"></div>
+        <div className="fs-wrap quote-in">
+          <span className="quote-tag">{QUOTE.tag}</span>
           <p className="qw">
             {WORDS.map((w, i) => (
               <span key={i} ref={(el) => { wordRefs.current[i] = el; }}
                 className={'w' + (i >= HIGHLIGHT_FROM ? ' hl' : '')}>{w}{' '}</span>
             ))}
           </p>
-          <span ref={citeRef} style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.1em', color: 'var(--text-muted)', opacity: 0, transition: 'opacity 0.6s var(--ease-out)' }}>
-            {QUOTE.cite}
-          </span>
+          <span ref={citeRef} className="quote-cite">{QUOTE.cite}</span>
         </div>
       </div>
     </section>

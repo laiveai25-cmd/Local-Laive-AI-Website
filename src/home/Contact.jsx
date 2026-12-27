@@ -2,56 +2,47 @@
 import { Button } from '../components/Button.jsx';
 import { FadeIn, Magnetic } from '../components/effects.jsx';
 import { Icon } from '../components/Icon.jsx';
-import { SectionLabel } from '../components/SectionLabel.jsx';
-import { CONTACT } from '../content/site.js';
+import { PhoneNumbers } from '../components/PhoneNumbers.jsx';
+import { SectionLabel } from '../components/SectionHead.jsx';
+import { CONTACT_COPY as COPY } from '../content/home.js';
+import { BOOKING, CONTACT } from '../content/site.js';
+import { useBookLink } from '../layout/BookLink.jsx';
 
-const ROWS = [
-  ['phone', CONTACT.phone],
-  ['mail', CONTACT.mail],
-  ['map-pin', CONTACT.addr],
-];
+const Row = ({ icon, href, children }) => {
+  const Tag = href ? 'a' : 'div';
+  return <Tag className="contact-row" href={href}><span className="contact-ic"><Icon name={icon} size={16} /></span>{children}</Tag>;
+};
 
-export function Contact({ onBook }) {
+export function Contact() {
+  const mail = `mailto:${CONTACT.mail}`;
+  const book = useBookLink();
   return (
-    <section id="contact" data-hud="CONTACT" data-screen-label="Contact" style={{ padding: 'var(--section-y) 0 calc(var(--section-y) * 0.7)', scrollMarginTop: 70, position: 'relative', overflow: 'hidden' }}>
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: 'var(--grad-halo)', opacity: 0.5 }}></div>
-      <div className="fs-wrap contact-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 'clamp(34px, 5vw, 80px)', alignItems: 'center' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-          <FadeIn><SectionLabel>Contact Us For A Quick Demo</SectionLabel></FadeIn>
+    <section id="contact" data-hud="Contact" className="sec">
+      <div className="halo" aria-hidden="true"></div>
+      <div className="fs-wrap contact-grid">
+        <div className="contact-copy">
+          <FadeIn><SectionLabel>{COPY.label}</SectionLabel></FadeIn>
           <h2 className="cta-h1">
-            <span className="ht-line"><FadeIn as="span" style={{ display: 'inline-block' }} className="txt-stroke-gold">Move</FadeIn></span>
-            <span className="ht-line"><FadeIn as="span" delay={0.12} style={{ display: 'inline-block' }} className="text-gradient-gold">first.</FadeIn></span>
+            <span className="ht-line"><FadeIn as="span" className="cta-w txt-stroke-gold">{COPY.title[0]}</FadeIn></span>{' '}
+            <span className="ht-line"><FadeIn as="span" delay={0.12} className="cta-w text-gradient-gold">{COPY.title[1]}</FadeIn></span>
           </h2>
-          <FadeIn delay={0.2}>
-            <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: 'var(--text-muted)', maxWidth: 520 }}>
-              Tell us where your operation loses money, time, or accuracy — we&rsquo;ll show you
-              exactly what AI can recover, in a 30-minute demo.
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.3} style={{ display: 'flex', gap: 26, alignItems: 'center', flexWrap: 'wrap' }}>
+          <FadeIn delay={0.2}><p className="sec-lead">{COPY.lead}</p></FadeIn>
+          <FadeIn delay={0.3} className="contact-act">
             <Magnetic strength={0.4}>
-              <button className="cta-circle" onClick={onBook}>
-                <span className="ic" style={{ display: 'inline-flex' }}><Icon name="arrow-up-right" size={26} /></span>
-                Book a demo
-              </button>
+              <a className="cta-circle" {...book}>
+                <span className="ic"><Icon name="arrow-up-right" size={26} /></span>
+                {BOOKING.label}
+              </a>
             </Magnetic>
-            <Button variant="outline" size="lg" as="a" href={`mailto:${CONTACT.mail}`}>Email us</Button>
+            <Button variant="outline" size="lg" as="a" href={mail}>{COPY.email}</Button>
           </FadeIn>
         </div>
-        <FadeIn delay={0.15} className="gl gl-gold" style={{ borderRadius: 28 }}>
-          <div style={{ padding: 'clamp(26px, 3vw, 40px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
-            {ROWS.map(([ic, t]) => (
-              <div key={t} className="contact-row">
-                <span style={{ width: 40, height: 44, flex: '0 0 auto', display: 'grid', placeItems: 'center', clipPath: 'var(--hex-clip)', background: 'var(--accent-soft)', border: '1px solid var(--border)', color: 'var(--accent)' }}>
-                  <Icon name={ic} size={16} />
-                </span>
-                <span style={{ fontSize: 14.5, lineHeight: 1.5 }}>{t}</span>
-              </div>
-            ))}
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', color: 'var(--text-muted)' }}>
-              <i className="demo-dot live" aria-hidden="true" style={{ flex: '0 0 auto' }}></i>
-              RESPONSE WITHIN ONE BUSINESS DAY
-            </div>
+        <FadeIn delay={0.15} className="gl gl-gold">
+          <div className="contact-card">
+            <Row icon="phone"><PhoneNumbers /></Row>
+            <Row icon="mail" href={mail}><span>{CONTACT.mail}</span></Row>
+            <Row icon="map-pin"><span>{CONTACT.addr}</span></Row>
+            <div className="contact-note"><i className="hex-dot live" aria-hidden="true"></i>{COPY.note}</div>
           </div>
         </FadeIn>
       </div>

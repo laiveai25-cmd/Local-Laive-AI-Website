@@ -1,0 +1,33 @@
+/* A row of cards that scrolls sideways, with its own gold scroll bar (components/ScrollRow.jsx).
+   Laptops: three cards and the edge of the fourth. Phones and tablets: one, and the next peeking in.
+   The bottom padding is room for the cards' shadows; the negative margin takes the space back. */
+
+.scroll-row {
+  display: flex; gap: 22px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab;
+  padding: 14px 10px 60px; margin: -14px -10px -30px; scroll-padding: 0 10px;
+  /* soft edges where there is more to see: --fl and --fr are set by lib/scroll-row.js */
+  --edges: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 48px)), transparent 100%);
+  -webkit-mask-image: var(--edges); mask-image: var(--edges);
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-row:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -4px; border-radius: 18px; }
+.scroll-row.grab { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.scroll-item { flex: 0 0 calc((100% - 150px) / 3); display: flex; will-change: transform; }   /* its own layer keeps the drift smooth */
+.scroll-item > * { flex: 1; min-width: 0; height: auto; }
+.scroll-row .gl { -webkit-backdrop-filter: none; backdrop-filter: none; }                      /* blur is too costly on something that moves */
+:root:not([data-theme="light"]) .scroll-row .gl { background-color: rgba(20,18,16,0.92); }
+
+.scroll-bar { position: relative; z-index: 1; height: 28px; cursor: pointer; touch-action: none; }
+.scroll-bar::before { content: ''; position: absolute; inset: 50% 0 auto; height: 4px; margin-top: -2px; border-radius: 4px; background: rgba(var(--tint),0.12); }
+.scroll-thumb { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; width: 75%; border-radius: 6px; background: linear-gradient(90deg, #B8860B, #F7D64A); cursor: grab; }
+.scroll-bar.grab, .scroll-bar.grab .scroll-thumb { cursor: grabbing; }
+
+@media (max-width: 1120px) { .scroll-item { flex-basis: calc((100% - 128px) / 2); } }
+@media (max-width: 940px) {
+  .scroll-row {
+    gap: 14px; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none;
+    margin: 0 calc(-1 * clamp(22px, 4.5vw, 64px)) -46px; padding: 6px clamp(22px, 4.5vw, 64px) 60px; scroll-padding: 0 clamp(22px, 4.5vw, 64px);
+  }
+  .scroll-item { flex: 0 0 min(80vw, 350px); scroll-snap-align: start; }
+  .scroll-bar { height: 44px; }
+}

@@ -1,0 +1,26 @@
+/* "The thesis": words that light up as you scroll (home/Quote.jsx). */
+
+.quote-wrap { position: relative; height: 220vh; }
+.quote-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.qw {
+  margin: 0; font-family: var(--font-heading); font-weight: 800;
+  font-size: clamp(30px, 4.5vw, 64px); letter-spacing: -0.02em; line-height: 1.18;
+  max-width: 1120px;
+}
+.qw .w { color: var(--dim); transition: color 0.16s linear; }
+.qw .w.on { color: var(--text-strong); }
+.qw .w.hl.on {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quote-sticky .halo { opacity: 0.55; }
+.quote-in { position: relative; display: flex; flex-direction: column; gap: 34px; }
+.quote-tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-text); }
+.quote-cite { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--text-muted); opacity: 0; transition: opacity 0.6s var(--ease-out); }
+
+@media (max-width: 940px) {
+  .quote-wrap { height: 165vh; }
+  .quote-in { gap: 24px; }
+}

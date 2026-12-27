@@ -1,6 +1,6 @@
 /* One shared, smoothed scroll loop. Every scroll-driven effect subscribes here
    instead of adding its own scroll listener (design-language rule §8). */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MOTION } from './settings.js';
 
 const ScrollBus = {
@@ -30,23 +30,37 @@ export function useScrollFrame(fn, deps = []) {
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-/** Cache an element's document-space top/height (refreshed on resize/load). */
+/** True once the page has scrolled past at() pixels, false again above it. */
+export function useScrolledPast(at) {
+  const [past, setPast] = useState(false);
+  useScrollFrame((y, v, raw) => setPast(raw > at()));
+  return past;
+}
+
+/* Everything that remembers a position on the page measures again when the page's height or the
+   window changes: a rotated phone, fonts or pictures arriving, "Play the animation". */
+const measurers = new Set();
+let watching = null;
+export function onLayoutChange(fn) {
+  const all = () => measurers.forEach((m) => m());
+  if (!watching) {
+    watching = new ResizeObserver(all);
+    watching.observe(document.body);
+    window.addEventListener('resize', all);
+  }
+  measurers.add(fn);
+  fn();
+  return () => measurers.delete(fn);
+}
+
+/** An element's place on the page, { top, h }, kept up to date. */
 export function useMeasure(ref) {
   const m = useRef({ top: 0, h: 1 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const re = () => {
-      const r = el.getBoundingClientRect();
-      m.current = { top: r.top + window.scrollY, h: r.height };
-    };
-    re();
-    const t1 = setTimeout(re, 350);
-    const t2 = setTimeout(re, 1400);
-    window.addEventListener('resize', re);
-    window.addEventListener('load', re);
-    return () => { clearTimeout(t1); clearTimeout(t2); window.removeEventListener('resize', re); window.removeEventListener('load', re); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => onLayoutChange(() => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    m.current = { top: r.top + window.scrollY, h: r.height };
+  }), []); // eslint-disable-line react-hooks/exhaustive-deps
   return m;
 }
 

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- build:meta -->
+<meta name="theme-color" content="#070605" />
+<script>
+  /* Before first paint: the theme (dark unless this visitor chose light, src/lib/theme.js), and a
+     mark that scripts run here, so parts that rise in on scroll may start hidden (styles/effects.css). */
+  (function (root) {
+    var t = null;
+    try { t = localStorage.getItem('laive-theme'); } catch (e) {}
+    root.dataset.theme = t === 'light' ? 'light' : 'dark';
+    if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#FBF8F1';
+    root.classList.add('js');
+    /* pictures marked data-reveal fade in once they have arrived */
+    document.addEventListener('load', function (e) { if (e.target.dataset && 'reveal' in e.target.dataset) root.classList.add('shown-' + e.target.dataset.reveal); }, true);
+  })(document.documentElement);
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+<!-- build:head -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js" fetchpriority="low"></script>
+</head>
+<body>
+<div id="root"><!-- build:page --></div>
+</body>
+</html>

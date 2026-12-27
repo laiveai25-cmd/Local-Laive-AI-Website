@@ -64,7 +64,3 @@
   /* ---- Focus ring ---- */
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring); /* @kind shadow */
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-}

@@ -1,0 +1,48 @@
+/* The liquid-glass panel (.gl). --lgi is the intensity, 1–10, from lib/settings.js. */
+
+.gl {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255, calc(0.011 * var(--lgi))) 0%,
+      rgba(255,255,255, calc(0.004 * var(--lgi))) 40%,
+      rgba(255,255,255, 0) 100%),
+    rgba(22,20,18, calc(0.72 - 0.045 * var(--lgi)));
+  -webkit-backdrop-filter: blur(calc(var(--lgi) * 4px)) saturate(150%) brightness(1.08);
+  backdrop-filter: blur(calc(var(--lgi) * 4px)) saturate(150%) brightness(1.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--radius-xl, 28px);
+  box-shadow:
+    0 24px 70px -24px rgba(0,0,0,0.75),
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 -1px 0 rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+.gl::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 22%,
+    rgba(255,255,255,0) 38%, rgba(255,255,255,0) 68%,
+    rgba(255,255,255,0.06) 100%);
+  opacity: calc(0.06 * var(--lgi) + 0.2);
+  pointer-events: none;
+}
+.gl::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: inherit; pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.05),
+    inset 2px 2px 12px -6px rgba(255,255,255,0.5),
+    inset -6px -8px 24px -18px rgba(255,255,255,0.35);
+}
+.gl > * { position: relative; z-index: 1; }
+.gl-gold { border-color: rgba(232,179,23,0.35); }
+
+/* Phones and tablets: blurring what lies behind a panel is costly to draw, and there is only
+   plain page behind these. */
+@media (max-width: 940px) {
+  .gl { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
