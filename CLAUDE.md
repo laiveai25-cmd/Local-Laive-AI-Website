@@ -46,6 +46,7 @@ explain steps click by click, and change the live site only through GitHub.
 | The HTML around every page | `src/shell/document.html` |
 | Home page: sections in order | `src/pages/home.jsx`; the sections are in `src/home/` |
 | Services animation: when and where | `src/home/services/stage-map.js` (the rest of the folder draws it) |
+| Services on phones: hard flick = one chapter, gentle swipe = glide | `src/home/services/chapter-steps.js`, `STOPS` in `stage-map.js` |
 | Platforms, icon blocks, light core | `src/home/services/plate-shape.js` (outlines), `PlateParts.jsx` (colours, parts) |
 | The frame of every page: nav, menu, bottom bar, footer, booking | `src/layout/` (`PageShell.jsx` puts it together) |
 | Fonts | `src/fonts/`, `src/styles/fonts.css` |
@@ -60,7 +61,7 @@ explain steps click by click, and change the live site only through GitHub.
 | Tests | `tests/` (`npm test`; `VISUAL=1 npm test` adds behaviour, speed and screenshots) |
 
 ## Open items (27 Dec 2026)
-- Versions 2.1.0 to 3.1.0 went to `main-copy` on 27 Dec. Not live until the owner merges into `main`.
+- Version 3.1.0 is live (merged 27 Dec). 3.2.0 (services at half speed) waits for the owner's preview.
 - Services wording is a draft until the owner picks from the copy options document.
 - The site offers a 30-minute demo, Cal.com books 60 minutes, some brand files say 20. Owner to choose one.
 - For the owner to decide: small grey text on dark is 4.1-4.4:1 (4.5 is the guideline; `--ink-400`); the Google

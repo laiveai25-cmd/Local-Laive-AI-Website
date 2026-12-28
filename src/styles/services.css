@@ -1,14 +1,15 @@
 /* Services: the pinned scroll section and its copy (home/services/Services.jsx).
    The small scenes drawn on the stage are in services-scenes.css. */
 
-.svc { position: relative; }
+.svc { position: relative; --svc-head: 92px; }        /* the room above the row of chapter names */
+.svc-hold { touch-action: pan-x pinch-zoom; }          /* chapter-steps.js: up and down is handled there */
 /* --len is the length of the timeline; --svc-pace is how much scrolling each step of it takes */
-.svc-pin { position: relative; --svc-pace: 1vh; height: calc(var(--len) * var(--svc-pace) + 100vh); }
-.svc-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; padding: 92px 0 34px; }
+.svc-pin { position: relative; --svc-pace: 2vh; height: calc(var(--len) * var(--svc-pace) + 100vh); }
+.svc-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; padding: var(--svc-head) 0 34px; }
 .svc-sticky::before { content: ''; position: absolute; inset: 0; background-image: var(--grad-halo); opacity: 0.45; pointer-events: none; }
 .svc-top-row { position: relative; z-index: 2; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 
-.svc-chapters { display: flex; gap: clamp(16px, 2vw, 30px); }
+.svc-chapters { display: flex; gap: clamp(16px, 2vw, 30px); margin-right: 84px; }
 .svc-ch {
   background: none; border: 0; padding: 12px 0; cursor: pointer; text-align: left;
   font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--text-muted);
@@ -18,6 +19,14 @@
 .svc-ch:hover, .svc-ch.on { color: var(--text-strong); }
 .svc-ch > i { display: block; height: 2px; margin-top: 9px; background: rgba(var(--tint),0.14); overflow: hidden; }
 .svc-ch > i > i { display: block; height: 100%; background: var(--grad-gold); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Skip: at the end of the row of names; on phones in the top bar, beside the light/dark switch */
+.svc-moves { position: sticky; top: 0; z-index: 211; height: 0; opacity: 0; transition: opacity 0.3s var(--ease-out); pointer-events: none; }
+.svc-moves.on { opacity: 1; }
+.svc-moves .fs-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 6px; box-sizing: border-box; padding-top: calc(var(--svc-head) + 2px); }
+.svc-moves.on a { pointer-events: auto; }
+.svc-skip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--text-muted); transition: color 0.3s; }
+.svc-skip:hover { color: var(--text-strong); }
 
 .svc-grid { position: relative; z-index: 1; flex: 1; min-height: 0; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 0.94fr 1.06fr; grid-template-rows: minmax(0, 1fr); gap: clamp(28px, 4vw, 70px); align-items: center; }
 .svc-copy { position: relative; height: 100%; }
@@ -97,7 +106,9 @@
 
 /* laptops with little height (a 1366×768 screen leaves about 650) */
 @media (min-width: 941px) and (max-height: 780px) {
-  .svc-sticky { padding: 76px 0 18px; }
+  .svc { --svc-head: 76px; }
+  .svc-moves .fs-wrap { padding-top: calc(var(--svc-head) - 6px); }
+  .svc-sticky { padding-bottom: 18px; }
   .svc-ch { padding: 6px 0; }
   .svc-block { gap: 12px; }
   .svc-title { font-size: clamp(26px, 2.5vw, 34px); }
@@ -107,12 +118,13 @@
 
 /* ---------- phones and tablets ---------- */
 @media (max-width: 940px) {
-  .svc-pin { --svc-pace: 0.6667vh; }              /* five screens of scrolling; seven on a laptop */
+  .svc-pin { --svc-pace: calc(4vh / 3); }            /* eight screens of scrolling; twelve on a laptop */
   .svc-away * { animation-play-state: paused !important; }
   .svc-sticky { padding: 66px 0 80px; }
   .svc-top-row { display: block; }
   .svc-top-row > span { display: none !important; }
-  .svc-chapters { gap: 12px; }
+  .svc-chapters { gap: 12px; margin-right: 0; }
+  .svc-moves .fs-wrap { gap: 2px; max-width: none; padding: 9px calc(clamp(20px, 3.4vw, 44px) + 52px) 0 0; }
   .svc-ch { flex: 1 1 0; min-width: 0; padding: 8px 0; font-size: 12px; letter-spacing: -0.01em; min-height: 44px; }
   .svc-ch > span { white-space: normal; line-height: 1.25; min-height: 2.5em; display: flex; align-items: flex-end; }
   .svc-ch > i { margin-top: 7px; }
@@ -144,7 +156,8 @@
 
 /* very short windows (a side panel, a small browser window): keep the animation, drop what doesn't fit */
 @media (min-width: 941px) and (max-height: 600px) {
-  .svc-sticky { padding: 70px 0 10px; }
+  .svc { --svc-head: 70px; }
+  .svc-sticky { padding-bottom: 10px; }
   .svc-top-row > span { display: none !important; }
   .svc-title { font-size: 24px; }
   .svc-lead { font-size: 14px; line-height: 1.5; }

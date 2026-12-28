@@ -6,11 +6,13 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Icon } from '../../components/Icon.jsx';
 import { SectionLabel } from '../../components/SectionHead.jsx';
-import { AI_SERVICE, SERVICES, SERVICES_INTRO, SERVICES_LABEL } from '../../content/home.js';
+import { AI_SERVICE, SERVICES, SERVICES_INTRO, SERVICES_LABEL, SERVICES_MOVES } from '../../content/home.js';
 import { BookButton } from '../../layout/BookLink.jsx';
+import { SectionLink } from '../../layout/SectionLink.jsx';
 import { useSettled } from '../../lib/hooks.js';
 import { clamp01, useMeasure, useScrollFrame } from '../../lib/scroll.js';
 import { MOTION } from '../../lib/settings.js';
+import { useChapterSteps } from './chapter-steps.js';
 import { JOBS, T } from './stage-map.js';
 
 /* The picture is the heaviest thing on the page and sits below the first screen, so its code is a
@@ -57,11 +59,23 @@ function Copy({ c, job }) {
   );
 }
 
+/** For visitors who want to move on: past the section. There while it is pinned. */
+function Moves({ shown }) {
+  return (
+    <div className={'svc-moves' + (shown ? ' on' : '')} inert={!shown}>
+      <div className="fs-wrap">
+        <SectionLink to="#why" className="svc-skip" aria-label={SERVICES_MOVES.skipLong}>{SERVICES_MOVES.skip}<Icon name="arrow-down" size={14} /></SectionLink>
+      </div>
+    </div>
+  );
+}
+
 export function Services() {
-  const wrap = useRef(null), stage = useRef(null), bars = useRef([]);
+  const section = useRef(null), wrap = useRef(null), stage = useRef(null), bars = useRef([]);
   const m = useMeasure(wrap);
   const [ch, setCh] = useState(0);          // 0 = intro, 1–3 = results, 4 = the AI service
   const [job, setJob] = useState(-1);       // the AI row on show
+  const [pinned, setPinned] = useState(false);
   useEffect(() => { /* phones rest the drawing while it is out of sight (services.css) */
     const io = new IntersectionObserver(([e]) => e.target.classList.toggle('svc-away', !e.isIntersecting));
     io.observe(wrap.current);
@@ -69,7 +83,9 @@ export function Services() {
   }, []);
   const span = () => Math.max(1, m.current.h - window.innerHeight);
 
-  useScrollFrame((y) => {
+  useChapterSteps(section, m, span);
+  useScrollFrame((y, v, raw) => {
+    setPinned(raw > m.current.top - 40 && raw < m.current.top + span() + 40);
     const u = clamp01((y - m.current.top) / span()) * T.end;
     stage.current?.draw(u);
     setCh(STARTS.filter((s) => u >= s - 4).length);
@@ -86,9 +102,10 @@ export function Services() {
   };
 
   return (
-    <section id="services" data-hud="Services" className="svc">
+    <section ref={section} id="services" data-hud="Services" className="svc">
       {/* links to the old Products section still land here */}
       <span id="products" aria-hidden="true"></span>
+      <Moves shown={pinned} />
       <div ref={wrap} className="svc-pin" style={{ '--len': T.end }}>
         <div className="svc-sticky">
           <div className="fs-wrap svc-top-row">

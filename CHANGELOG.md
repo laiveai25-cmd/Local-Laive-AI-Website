@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.2.0 — 2026-12-27 · Services at half speed, one flick per chapter on phones
+
+### Changed
+- The services animation takes twice the scrolling, evenly: one click of the mouse wheel moves it exactly half as far.
+  Twelve screens of scrolling on laptops (was six), eight on phones (was four).
+- Phones and tablets: a hard flick plays one chapter to its end and rests there (We fix, Sell more, Run leaner, Stay in
+  control, Automate with AI). A gentle swipe moves through all of them without stopping.
+
+### New
+- "Skip" (to Why Laive AI) while the services section is on screen: after the chapter names on laptops, beside the
+  light/dark switch on phones.
+- A round "Back to the top" button in the bottom right corner of every page, once the first screen has gone by.
+- `tests/visual/touch.py`: flicks, gentle swipes, taps and the mouse wheel, with real touch events.
+
 ## 3.1.0 — 2026-12-27 · Everything plays by itself
 
 ### Changed

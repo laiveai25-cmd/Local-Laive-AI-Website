@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-27 — Services at half speed; on phones a hard flick is one chapter
+**Why:** the owner found the services animation too fast. He asked for "exactly half its present speed" per scroll, evenly,
+and on phones: "every hard scroll should stop at a checkpoint", while a soft scroll "should appear smoothly and continuously".
+**How:** `--svc-pace` is doubled. On touch screens `chapter-steps.js` takes the finger over while the section is pinned: let go
+faster than `HARD` and it plays to the next of `STOPS`; slower and it glides out. Links, keys, wheels and trackpads scroll as
+usual. Words and looping scenes keep their own timing (his choice).
+**Trade-off:** exactly half means twelve screens on a laptop. He also wrote "6–8 screens", which would be faster than half;
+`--svc-pace: calc(4vh / 3)` gives eight. Skip and Back to the top are there for visitors who want to move on.
+**Turned down:** CSS scroll snapping. It cannot tell a hard flick from a gentle swipe, and browsers differ on flicks that
+go past several stops.
+
 ## 2026-12-27 — Every animation plays on scroll, for everyone; no play or stop button
 **Why:** the owner's words: "The animation should always play automatically as you scroll. No animation should be paused until a
 button is clicked." Devices set to less motion had a "Play the animation" button in the services section, and phones held

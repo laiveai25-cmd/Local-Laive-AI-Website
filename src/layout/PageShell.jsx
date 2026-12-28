@@ -7,7 +7,7 @@ import { MOTION, SETTINGS } from '../lib/settings.js';
 import { OpenBooking } from './BookLink.jsx';
 import { BookingModal } from './Booking.jsx';
 import { Footer } from './Footer.jsx';
-import { Dock, Menu, Nav } from './Nav.jsx';
+import { Dock, Menu, Nav, ToTop } from './Nav.jsx';
 import { OnHome } from './SectionLink.jsx';
 
 /** home: true on the home page only; it decides whether the menu jumps down the page or goes to it. */
@@ -31,6 +31,7 @@ export function PageShell({ home = false, children }) {
           <Grain enabled={SETTINGS.grain} />
           <ScrollProgress />
           <SectionHud />
+          <ToTop />
           <Dock onMenu={menu} />
         </div>
       </OpenBooking>
