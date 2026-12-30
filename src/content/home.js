@@ -56,7 +56,7 @@ export const SERVICES = [
 ];
 
 export const AI_SERVICE = {
-  key: 'ai', name: 'Automate with AI', title: 'One AI service, working across all three.',
+  key: 'ai', name: 'Automate with AI', tag: 'We help you: AUTOMATE WITH AI', title: 'One AI service, working across all three.',
   lead: 'It answers enquiries, sorts support requests and moves documents between your systems. When something needs judgement, it goes to a person with the full history attached.',
   services: [
     ['message-circle', 'Answers', 'quotes and enquiries, day or night'],

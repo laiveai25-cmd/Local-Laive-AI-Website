@@ -20,6 +20,14 @@ MAP = (Path(__file__).parents[2] / 'src/home/services/stage-map.js').read_text()
 T = {k: int(v) for k, v in re.findall(r'(\w+): (\d+)', re.search(r'export const T = \{(.*?)\}', MAP)[1])}
 STOPS = [eval(at, {'T': type('T', (), T)}) for at in re.findall(r'\{ at: ([^,]+), ms', MAP)]
 WHERE = "(() => { const r = document.querySelector('.svc-pin').getBoundingClientRect(); return -r.top / (r.height - innerHeight) * %d; })()" % T['end']
+# the words of a chapter: all of them above the bottom bar, clear of Back to the top, the tag on one line
+COVERED = '''(() => { const on = document.querySelector('.svc-copy .svc-block.on'), out = [];
+  const box = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+  const hits = (a, b) => a.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  for (const s of ['.fs-dock', '.to-top']) { const b = document.querySelector(s).getBoundingClientRect();
+    for (const e of on.querySelectorAll('b, .svc-li-line, .svc-lead, .svc-title')) if (hits(box(e), b)) out.push(s + ' covers "' + e.textContent + '"'); }
+  const tag = on.querySelector('.svc-tag'); if (tag.getClientRects().length && tag.offsetHeight > 40) out.push('the tag takes two lines');
+  return out; })()'''
 SIZES = {'phone': (390, 844), 'small phone': (360, 640), 'phone sideways': (844, 340)}
 
 
@@ -70,6 +78,7 @@ def phone(browser, base, name, w, h, calm=False):
     for i, stop in enumerate(STOPS[1:], 1):
         finger.flick(wait=8600 if i == len(STOPS) - 1 else 3200)
         rests(f'flick to stop {i}', stop)
+        for what in page.evaluate(COVERED): bad.append(f'stop {i}: {what}')
         seen.append(round(at()))
     page.screenshot(path=f'/tmp/touch-{name.replace(" ", "-")}.png')
     finger.flick()

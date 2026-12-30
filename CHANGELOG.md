@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.1 — 2026-12-30 · The chapter tags stand out
+
+### Changed (the owner's edits in the preview)
+- Services: the tag above each heading is a large gold outline with more room under it. The last one reads "We help you:
+  AUTOMATE WITH AI", on solid gold.
+
+### Fixed
+- Phones: the words have more room, so the bottom bar does not cover the last line under the larger tag; the picture is a
+  little smaller for it. The tag stays on one line at every width.
+- Phones: the back-to-the-top button covered the end of the last line in some chapters. `touch.py` checks both now.
+
 ## 3.2.0 — 2026-12-27 · Services at half speed, one flick per chapter on phones
 
 ### Changed

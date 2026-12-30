@@ -60,8 +60,8 @@ explain steps click by click, and change the live site only through GitHub.
 | Redirects, cache + security headers | `vercel.json` |
 | Tests | `tests/` (`npm test`; `VISUAL=1 npm test` adds behaviour, speed and screenshots) |
 
-## Open items (27 Dec 2026)
-- Version 3.1.0 is live (merged 27 Dec). 3.2.0 (services at half speed) waits for the owner's preview.
+## Open items (30 Dec 2026)
+- Version 3.2.0 is live. 3.2.1 (larger chapter tags) is on `main-copy`, waiting for the owner to merge.
 - Services wording is a draft until the owner picks from the copy options document.
 - The site offers a 30-minute demo, Cal.com books 60 minutes, some brand files say 20. Owner to choose one.
 - For the owner to decide: small grey text on dark is 4.1-4.4:1 (4.5 is the guideline; `--ink-400`); the Google
